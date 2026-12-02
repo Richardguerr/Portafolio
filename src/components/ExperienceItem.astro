@@ -13,16 +13,16 @@ const { title, company, description, link, date } = Astro.props;
 ---
 
 <div
-  class="relative mx-12 pb-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-black/20 dark:before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4 group hover:transform hover:scale-[1.02] transition-all duration-300"
+  class="relative mx-12 pb-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-black/20 dark:before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4 group pt-6"
 >
   <div class="relative pb-12 md:col-span-2">
-    <div class="sticky top-0">
+    <div class="sticky top-24">
       <span
-        class="text-yellow-400 -left-[42px] absolute rounded-full text-5xl group-hover:text-yellow-300 transition-colors"
+        class="text-yellow-400 -left-[42px] absolute rounded-full text-5xl drop-shadow-[0_0_8px_rgba(250,204,21,0.8)] group-hover:scale-125 transition-transform"
         >&bull;</span
       >
       <h3
-        class="text-xl font-bold text-yellow-400 group-hover:text-yellow-300 transition-colors"
+        class="text-xl font-bold text-amber-600 dark:text-yellow-400 group-hover:text-amber-500 dark:group-hover:text-yellow-300 transition-colors"
       >
         {title}
       </h3>
@@ -30,7 +30,7 @@ const { title, company, description, link, date } = Astro.props;
         {company}
       </h4>
       <time
-        class="p-0 m-0 text-sm text-gray-600/80 dark:text-white/80 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full inline-block mt-2"
+        class="p-0 m-0 text-sm text-gray-600/80 dark:text-white/80 bg-gray-100 dark:bg-white/5 dark:ring-1 dark:ring-white/10 px-3 py-1 rounded-full inline-block mt-2"
         >{date}</time
       >
     </div>

@@ -2,26 +2,28 @@
 const currentYear = new Date().getFullYear()
 ---
 
-<footer
-  class="opacity-80 m-4 min-[375px]:pl-4 md:pl-0 mt-16 w-full mx-auto container lg:max-w-4xl md:max-w-2xl mb-10 flex justify-center"
->
+<footer class="relative mt-32 border-t border-gray-200 dark:border-white/10">
   <div
-    class="rounded-lg w-full max-w-screen-xl mx-auto md:flex md:items-center md:justify-between py-4"
+    class="container flex flex-col items-center justify-between gap-4 px-4 py-10 mx-auto text-sm md:flex-row lg:max-w-4xl md:max-w-2xl"
   >
-    <span class="text-sm sm:text-center text-zinc-800/90 dark:text-zinc-200/90"
-      >© {currentYear}
-      <a href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/" class="hover:underline">Ricardo Guerrero</a>. Casi
-      todos los derechos reservados
+    <span class="text-gray-600 dark:text-gray-400">
+      © {currentYear}
+      <a
+        href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/"
+        class="font-medium text-gray-900 hover:text-amber-600 dark:text-white dark:hover:text-yellow-300"
+        >Ricardo Guerrero</a
+      >. Hecho con Astro, React y mucho ☕
     </span>
-    <ul
-      class="flex flex-wrap items-center mt-3 text-sm font-medium dark:text-white/90 sm:mt-0"
-    >
+    <ul class="flex flex-wrap items-center gap-5 font-medium text-gray-700 dark:text-gray-300">
+      <li><a href="/#proyectos" class="transition hover:text-amber-600 dark:hover:text-yellow-300">Proyectos</a></li>
+      <li><a href="/#ajedrez" class="transition hover:text-amber-600 dark:hover:text-yellow-300">Jugar ajedrez</a></li>
+      <li><a href="/#contacto" class="transition hover:text-amber-600 dark:hover:text-yellow-300">Contacto</a></li>
       <li>
-        <a href="/#sobre-mi" class="hover:underline me-4 md:me-6">Sobre mí</a>
-      </li>
-      <li>
-        <a id="contacto" href="mailto:oscarguer0205@gmail.com" class="hover:underline"
-          >Contacto</a
+        <a
+          href="#"
+          aria-label="Volver arriba"
+          class="grid transition border border-gray-300 rounded-full size-9 place-items-center hover:-translate-y-1 hover:border-yellow-400 dark:border-white/15"
+          >↑</a
         >
       </li>
     </ul>

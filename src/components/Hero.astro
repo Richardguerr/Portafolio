@@ -1,48 +1,211 @@
 ---
-const personalImageAlt = "Miguel Ángel";
-import Badge from "@/components/Badge.astro";
-import LinkedInIcon from "@/components/icons/LinkedIn.astro";
-import MailIcon from "@/components/icons/Mail.astro";
-import SocialPill from "@/components/SocialPill.astro";
+import Badge from "@/components/Badge.astro"
+import LinkedInIcon from "@/components/icons/LinkedIn.astro"
+import MailIcon from "@/components/icons/Mail.astro"
+import GitHubIcon from "@/components/icons/GitHub.astro"
+import SocialPill from "@/components/SocialPill.astro"
+import Hero3D from "@/components/three/Hero3D.tsx"
+
+const ROLES = [
+  "Desarrollador Full Stack",
+  "Creador de videojuegos",
+  "Arquitecto de microservicios",
+  "Constructor de experiencias web",
+]
+
+const STATS = [
+  { value: "3+", label: "años construyendo software" },
+  { value: "1k+", label: "usuarios concurrentes en tiempo real" },
+  { value: "6+", label: "productos lanzados" },
+]
 ---
 
-<div class="max-w-xl">
-  <div class="flex gap-4 mb-4">
-    <img
-      class="rounded-full shadow-lg size-16"
-      src="/ricardo_guerrero.png"
-      alt={personalImageAlt}
-    />
-    <a
-      href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/"
-      target="_blank"
-      rel="noopener"
-      class="flex items-center transition md:justify-center md:hover:scale-105"
+<div class="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
+  <div>
+    <div class="flex items-center gap-4 mb-6 hero-in" style="--i:0">
+      <a
+        href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/"
+        target="_blank"
+        rel="noopener"
+        class="transition md:hover:scale-105"
+      >
+        <Badge>Disponible para nuevos proyectos</Badge>
+      </a>
+    </div>
+
+    <h1
+      class="text-5xl font-extrabold tracking-tight text-gray-900 sm:text-6xl lg:text-7xl dark:text-white hero-in"
+      style="--i:1"
     >
-      <Badge>Disponible para trabajar</Badge>
-    </a>
+      Hey, soy <span class="text-gradient">Ricardo</span>
+      <span class="inline-block origin-[70%_70%] animate-[wave_2.5s_ease-in-out_infinite]">👋</span>
+    </h1>
+
+    <p
+      class="mt-5 h-9 font-mono text-xl text-violet-600 sm:text-2xl dark:text-violet-300 hero-in"
+      style="--i:2"
+    >
+      <span id="typed" data-roles={JSON.stringify(ROLES)}>{ROLES[0]}</span><span
+        class="ml-0.5 inline-block w-[3px] h-6 align-middle bg-current animate-blink"></span>
+    </p>
+
+    <p
+      class="mt-6 text-lg leading-relaxed text-gray-700 dark:text-gray-300 [&>strong]:font-semibold [&>strong]:text-amber-600 dark:[&>strong]:text-yellow-200 hero-in"
+      style="--i:3"
+    >
+      Ingeniero de Sistemas de la <strong>Universidad Pedagógica y Tecnológica de Colombia</strong>. Construyo
+      plataformas web en tiempo real, sistemas IoT con microservicios y <strong>videojuegos</strong> que la gente
+      disfruta usar.
+    </p>
+
+    <div class="flex flex-wrap gap-3 mt-8 hero-in" style="--i:4">
+      <a
+        href="#contacto"
+        class="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-yellow-400 px-6 py-3 font-semibold text-gray-900 transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(250,204,21,0.45)]"
+      >
+        <span
+          class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+        ></span>
+        Trabajemos juntos
+        <span class="transition-transform group-hover:translate-x-1">→</span>
+      </a>
+      <a
+        href="#proyectos"
+        class="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 font-semibold text-gray-800 transition hover:border-gray-900 dark:border-white/15 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
+      >
+        Ver proyectos
+      </a>
+    </div>
+
+    <nav class="flex flex-wrap gap-3 mt-6 hero-in" style="--i:5">
+      <SocialPill href="mailto:oscarguerr0205@gmail.com">
+        <MailIcon class="size-4" />
+        Email
+      </SocialPill>
+      <SocialPill href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/">
+        <LinkedInIcon class="size-4" />
+        LinkedIn
+      </SocialPill>
+      <SocialPill href="https://github.com/Richardguerr">
+        <GitHubIcon class="size-4" />
+        GitHub
+      </SocialPill>
+    </nav>
   </div>
-  <h1
-    class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
-  >
-    Hey, soy Ricardo
-  </h1>
-  <p
-    class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300"
-  >
-    Desarrollador Full Stack, <strong
-      >Ingeniero de Sistemas en la Universidad Pedagógica y Tecnológica de
-      Colombia,
-    </strong> apasionado por la tecnología y la programación.
-  </p>
-  <nav class="flex flex-wrap gap-4 mt-8">
-    <SocialPill href="mailto:oscarguerr0205@gmail.com">
-      <MailIcon class="size-4" />
-      Contáctame
-    </SocialPill>
-    <SocialPill href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/">
-      <LinkedInIcon class="size-4" />
-      LinkedIn
-    </SocialPill>
-  </nav>
+
+  <div class="relative mx-auto hero-in" style="--i:2">
+    <Hero3D client:idle />
+    <div
+      class="absolute -inset-6 rounded-full bg-gradient-to-tr from-yellow-400/40 via-violet-500/40 to-sky-400/30 blur-3xl animate-pulse"
+    >
+    </div>
+    <div class="relative z-10 animate-float">
+      <div
+        class="relative rounded-[2rem] p-[3px] bg-[conic-gradient(from_0deg,#facc15,#8b5cf6,#38bdf8,#facc15)]"
+      >
+        <div class="rounded-[1.85rem] bg-gray-50 p-1.5 dark:bg-[#05060f]">
+          <img
+            src="/ricardo-profile.jpeg"
+            alt="Ricardo Guerrero"
+            width="320"
+            height="320"
+            class="object-cover object-top size-60 sm:size-72 rounded-[1.6rem]"
+          />
+        </div>
+      </div>
+      <div
+        class="absolute -bottom-5 -left-6 rounded-2xl border border-white/10 bg-white/80 px-4 py-2 text-sm font-medium shadow-xl backdrop-blur dark:bg-gray-900/80"
+      >
+        🎮 Unity · C#
+      </div>
+      <div
+        class="absolute -right-6 top-6 rounded-2xl border border-white/10 bg-white/80 px-4 py-2 text-sm font-medium shadow-xl backdrop-blur dark:bg-gray-900/80"
+      >
+        ⚡ React · FastAPI · Go
+      </div>
+    </div>
+  </div>
 </div>
+
+<dl class="grid grid-cols-1 gap-4 mt-16 sm:grid-cols-3">
+  {
+    STATS.map((stat, i) => (
+      <div
+        data-reveal
+        style={`--delay:${i * 120}ms`}
+        class="spotlight rounded-2xl border border-gray-200 bg-white/60 p-5 backdrop-blur dark:border-white/10 dark:bg-white/[0.03]"
+      >
+        <dt class="text-sm text-gray-600 dark:text-gray-400">{stat.label}</dt>
+        <dd class="mt-1 text-3xl font-bold text-gray-900 dark:text-white">{stat.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const el = document.getElementById("typed")
+    if (!el || el.dataset.running) return
+    el.dataset.running = "1"
+    const roles: string[] = JSON.parse(el.dataset.roles ?? "[]")
+    let role = 0
+    let chars = roles[0].length
+    let deleting = true
+
+    const tick = () => {
+      const current = roles[role]
+      chars += deleting ? -1 : 1
+      el.textContent = current.slice(0, chars)
+      let delay = deleting ? 35 : 70
+      if (!deleting && chars === current.length) {
+        deleting = true
+        delay = 2200
+      } else if (deleting && chars === 0) {
+        deleting = false
+        role = (role + 1) % roles.length
+        delay = 300
+      }
+      setTimeout(tick, delay)
+    }
+    setTimeout(tick, 2500)
+  })
+</script>
+
+<style>
+  .hero-in {
+    animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 110ms);
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  @keyframes wave {
+    0%,
+    60%,
+    100% {
+      transform: rotate(0deg);
+    }
+    10%,
+    30% {
+      transform: rotate(14deg);
+    }
+    20% {
+      transform: rotate(-8deg);
+    }
+    40% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(10deg);
+    }
+  }
+</style>

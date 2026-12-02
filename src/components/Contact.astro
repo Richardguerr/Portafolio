@@ -1,0 +1,52 @@
+---
+import ContactForm from "./ContactForm.tsx"
+import MailIcon from "./icons/Mail.astro"
+import LinkedInIcon from "./icons/LinkedIn.astro"
+import GitHubIcon from "./icons/GitHub.astro"
+
+const CHANNELS = [
+  { icon: MailIcon, label: "Email", value: "oscarguerr0205@gmail.com", href: "mailto:oscarguerr0205@gmail.com" },
+  {
+    icon: LinkedInIcon,
+    label: "LinkedIn",
+    value: "Ricardo Guerrero",
+    href: "https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/",
+  },
+  { icon: GitHubIcon, label: "GitHub", value: "@Richardguerr", href: "https://github.com/Richardguerr" },
+]
+---
+
+<div class="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+  <div data-reveal="left">
+    <p class="mb-6 text-lg text-gray-600 dark:text-gray-400">
+      ¿Tienes una idea, un producto por lanzar o un juego en mente? Escríbeme y conversemos sobre cómo hacerlo
+      realidad.
+    </p>
+    <ul class="space-y-3">
+      {
+        CHANNELS.map(({ icon: Icon, label, value, href }) => (
+          <li>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener"
+              class="spotlight group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white/70 p-4 transition hover:border-yellow-400/40 dark:border-white/10 dark:bg-white/[0.03]"
+            >
+              <span class="grid size-11 place-items-center rounded-xl bg-yellow-400/15 text-amber-600 transition group-hover:scale-110 dark:text-yellow-300">
+                <Icon class="size-5" />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-xs uppercase tracking-wider text-gray-500">{label}</span>
+                <span class="block truncate font-medium text-gray-900 dark:text-white">{value}</span>
+              </span>
+              <span class="ml-auto text-gray-400 transition group-hover:translate-x-1">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div data-reveal="right">
+    <ContactForm client:visible />
+  </div>
+</div>

@@ -1,0 +1,88 @@
+---
+// ⚠️ IMPORTANTE: estas reseñas son de EJEMPLO.
+// Reemplázalas por testimonios reales (con permiso de tus clientes) antes de publicar.
+const TESTIMONIALS = [
+  {
+    quote:
+      "Ricardo entendió el negocio desde el primer día. La plataforma salió a tiempo y aguantó picos de tráfico sin problemas.",
+    name: "Cliente de ejemplo",
+    role: "Gerente de producto · Plataforma de subastas",
+    rating: 5,
+  },
+  {
+    quote:
+      "Pasamos de una landing básica a un sistema completo para administrar clientes. Comunicación clara y entregas constantes.",
+    name: "Cliente de ejemplo",
+    role: "Director · Empresa de servicios",
+    rating: 5,
+  },
+  {
+    quote:
+      "Nos ayudó a lanzar nuestra página en pocos días, adaptada a nuestra marca. Ahora recibimos reservas en línea.",
+    name: "Cliente de ejemplo",
+    role: "Propietaria · Restaurante",
+    rating: 5,
+  },
+  {
+    quote:
+      "Muy buen manejo de arquitectura de microservicios e IoT. El tablero en tiempo real quedó impecable.",
+    name: "Cliente de ejemplo",
+    role: "Líder técnico · Proyecto IoT",
+    rating: 5,
+  },
+  {
+    quote:
+      "Además de programar bien, propone ideas. El prototipo del juego superó lo que imaginábamos.",
+    name: "Cliente de ejemplo",
+    role: "Coordinador · Proyecto educativo",
+    rating: 5,
+  },
+  {
+    quote: "Rápido, ordenado y atento a los detalles de UI. Volvería a trabajar con él sin dudarlo.",
+    name: "Cliente de ejemplo",
+    role: "Fundador · Startup",
+    rating: 5,
+  },
+]
+
+const rows = [TESTIMONIALS.slice(0, 3), TESTIMONIALS.slice(3)]
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+---
+
+<div class="relative space-y-6 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]" data-reveal>
+  {
+    rows.map((row, r) => (
+      <div class="group flex w-max gap-6">
+        <div
+          class={`flex gap-6 animate-marquee group-hover:[animation-play-state:paused] ${r === 1 ? "[animation-direction:reverse]" : ""}`}
+        >
+          {[...row, ...row, ...row, ...row].map((t, i) => (
+            <figure
+              aria-hidden={i >= row.length ? "true" : undefined}
+              class="spotlight w-[min(85vw,22rem)] shrink-0 rounded-3xl border border-gray-200 bg-white/80 p-6 backdrop-blur dark:border-white/10 dark:bg-white/[0.04]"
+            >
+              <div class="mb-3 text-yellow-400" aria-label={`${t.rating} de 5 estrellas`}>
+                {"★".repeat(t.rating)}
+              </div>
+              <blockquote class="mb-5 text-gray-700 dark:text-gray-300">“{t.quote}”</blockquote>
+              <figcaption class="flex items-center gap-3">
+                <span class="grid size-10 place-items-center rounded-full bg-gradient-to-br from-yellow-300 to-violet-500 text-sm font-bold text-gray-900">
+                  {initials(t.name)}
+                </span>
+                <span>
+                  <span class="block font-semibold text-gray-900 dark:text-white">{t.name}</span>
+                  <span class="block text-sm text-gray-500 dark:text-gray-400">{t.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>

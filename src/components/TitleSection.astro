@@ -1,5 +1,24 @@
-<h2
-	class={`flex items-center mb-6 text-3xl font-semibold gap-x-3 text-black/80 dark:text-white ${Astro.props.className}`}
->
+---
+interface Props {
+  eyebrow?: string
+  subtitle?: string
+  className?: string
+}
+const { eyebrow, subtitle, className = "" } = Astro.props
+---
+
+<div class={`mb-12 ${className}`} data-reveal>
+  {
+    eyebrow && (
+      <p class="mb-3 font-mono text-sm uppercase tracking-[0.2em] text-amber-600 dark:text-yellow-300/90">
+        {eyebrow}
+      </p>
+    )
+  }
+  <h2
+    class="flex items-center text-3xl font-bold gap-x-3 text-gray-900 sm:text-4xl dark:text-white"
+  >
     <slot />
-</h2>
+  </h2>
+  {subtitle && <p class="max-w-2xl mt-4 text-lg text-gray-600 dark:text-gray-400">{subtitle}</p>}
+</div>

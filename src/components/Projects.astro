@@ -1,232 +1,181 @@
 ---
-import GitHub from "./icons/GitHub.astro";
-import NextJS from "./icons/NextJS.astro";
-import Tailwind from "./icons/Tailwind.astro";
-import Link from "./icons/Link.astro";
-import Python from "./icons/Python.astro";
-import FastAPI from "./icons/FastApi.astro";
-import Go from "./icons/Go.astro";
-import ReactIcon from "./icons/React.astro";
-import IoT from "./icons/Iot.astro";
-import Docker from "./icons/Docker.astro";
-import LinkButton from "./LinkButton.astro";
-import Microservices from "./icons/Microservices.astro";
-import Unity from "./icons/Unity.astro";
-import Csharps from "./icons/Csharps.astro";
-import Threed from "./icons/Threed.astro";
+import GitHub from "./icons/GitHub.astro"
+import NextJS from "./icons/NextJS.astro"
+import Tailwind from "./icons/Tailwind.astro"
+import Link from "./icons/Link.astro"
+import Python from "./icons/Python.astro"
+import FastAPI from "./icons/FastApi.astro"
+import Go from "./icons/Go.astro"
+import ReactIcon from "./icons/React.astro"
+import IoT from "./icons/Iot.astro"
+import Docker from "./icons/Docker.astro"
+import Microservices from "./icons/Microservices.astro"
+
 const TAGS = {
-  NEXT: {
-    name: "Next.js",
-    class: "bg-black text-white",
-    icon: NextJS,
-  },
-  TAILWIND: {
-    name: "Tailwind CSS",
-    class: "bg-[#38B2AC] text-white",
-    icon: Tailwind,
-  },
-  PYTHON: {
-    name: "Python",
-    class: "bg-[#3776AB] text-white",
-    icon: Python,
-  },
-  FASTAPI: {
-    name: "FastAPI",
-    class: "bg-[#009485] text-white",
-    icon: FastAPI,
-  },
-  GO: {
-    name: "Go",
-    class: "bg-[#00ADD8] text-white",
-    icon: Go,
-  },
-  REACT: {
-    name: "React",
-    class: "bg-[#61DAFB] text-black",
-    icon: ReactIcon,
-  },
-  IOT: {
-    name: "IoT",
-    class: "bg-[#FF6B35] text-white",
-    icon: IoT,
-  },
-  MICROSERVICES: {
-    name: "Microservicios",
-    class: "bg-[#8B5CF6] text-white",
-    icon: Microservices,
-  },
-  DOCKER: {
-    name: "Docker",
-    class: "bg-[#2496ED] text-white",
-    icon: Docker,
-  },
-  UNITY: {
-    name: "Unity",
-    class: "bg-[#000000] text-white",
-    icon: Unity,
-  },
-  CSHARP: {
-    name: "C#",
-    class: "bg-[#9B4993] text-white",
-    icon: Csharps,
-  },
-  THREED: {
-    name: "3D",
-    class: "bg-[#FF6B35] text-white",
-    icon: Threed,
-  },
-};
+  NEXT: { name: "Next.js", class: "bg-black text-white ring-white/20", icon: NextJS },
+  TAILWIND: { name: "Tailwind CSS", class: "bg-[#0f766e] text-white", icon: Tailwind },
+  PYTHON: { name: "Python", class: "bg-[#3776AB] text-white", icon: Python },
+  FASTAPI: { name: "FastAPI", class: "bg-[#009485] text-white", icon: FastAPI },
+  GO: { name: "Go", class: "bg-[#00ADD8] text-white", icon: Go },
+  REACT: { name: "React", class: "bg-[#61DAFB] text-black", icon: ReactIcon },
+  IOT: { name: "IoT", class: "bg-[#FF6B35] text-white", icon: IoT },
+  MICROSERVICES: { name: "Microservicios", class: "bg-[#8B5CF6] text-white", icon: Microservices },
+  DOCKER: { name: "Docker", class: "bg-[#2496ED] text-white", icon: Docker },
+}
 
 const PROJECTS = [
   {
-    title: "Melollevo - Plataforma de Subastas en Línea",
+    title: "Eleva — Catálogo web para negocios",
+    badge: "Nuevo",
     description:
-      "Plataforma de subastas en tiempo real desarrollada con tecnologías modernas. Sistema completo con módulos administrativos y de clientes.",
-    link: "https://www.melollevo.com.co/subastas/inicio",
-    image: "/projects/melollevo.png", // Verifica que esta imagen existe
-    tags: [
-      TAGS.NEXT,
-      TAGS.TAILWIND,
-      TAGS.REACT,
-      TAGS.PYTHON,
-      TAGS.FASTAPI,
-      TAGS.DOCKER,
-    ],
+      "“Tu negocio, un piso más arriba.” Plataforma de páginas web y sistemas listos para gimnasios, restaurantes, cafeterías, equipos de ventas y puntos de venta. El cliente elige un diseño del catálogo, se adapta a su marca y se publica en días, no en meses.\n\n" +
+      "Incluye demos funcionales: punto de venta para cafetería, sitio de restaurante con reservas y web de gimnasio con horarios y planes.",
+    link: "https://eleva-hub-pearl.vercel.app/",
+    image: "/projects/eleva.png",
+    tags: [TAGS.REACT, TAGS.TAILWIND],
   },
   {
-    title: "Iot Mine System - Plataforma IoT para Minería Subterránea",
+    title: "Melollevo — Subastas en tiempo real",
+    badge: "En producción",
     description:
-      "Sistema de monitoreo en tiempo real para labores mineras subterráneas basado en arquitectura de microservicios. Desarrollé una solución integral que recopila, procesa y visualiza datos críticos de seguridad y operación mediante dispositivos IoT.",
+      "Plataforma de subastas en tiempo real con más de 1.000 usuarios concurrentes. Pujas vía WebSockets, pasarela de pagos, firma digital y módulos administrativos y de clientes.",
+    link: "https://www.melollevo.com.co/subastas/inicio",
+    image: "/projects/melollevo.png",
+    tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.REACT, TAGS.PYTHON, TAGS.FASTAPI, TAGS.DOCKER],
+  },
+  {
+    title: "IoT Mine System — Minería subterránea",
+    badge: "IoT",
+    description:
+      "Sistema de monitoreo en tiempo real para labores mineras subterráneas basado en microservicios. Recopila, procesa y visualiza datos críticos de seguridad y operación desde dispositivos IoT.",
     link: "https://iot-system-uptc.duckdns.org/login",
     github: "https://github.com/wFercho/base_microservices_proyecto_grado",
-    image: "/projects/iotminesystem2.png", // Cambié a una ruta más lógica
-    tags: [
-      TAGS.PYTHON,
-      TAGS.FASTAPI,
-      TAGS.GO,
-      TAGS.REACT,
-      TAGS.TAILWIND,
-      TAGS.IOT,
-      TAGS.MICROSERVICES,
-    ],
+    image: "/projects/iotminesystem2.png",
+    tags: [TAGS.PYTHON, TAGS.FASTAPI, TAGS.GO, TAGS.REACT, TAGS.TAILWIND, TAGS.IOT, TAGS.MICROSERVICES],
   },
   {
-    title: "Car Hub - Galería de Carros",
+    title: "Car Hub — Galería de carros",
+    badge: "Frontend",
     description:
-      "Galería de carros importando imágenes y diseños a través de APIs. Creado desde cero con Next.js, React y Tailwind CSS.",
+      "Galería de carros que consume imágenes y datos desde APIs externas, con filtros y búsqueda. Construida desde cero con Next.js, React y Tailwind CSS.",
     link: "https://car-hub-tan-xi.vercel.app/",
     github: "https://github.com/Richardguerr/Car_Hub",
-    image: "/projects/carhub.png", // Cambié el nombre para consistencia
+    image: "/projects/carhub.png",
     tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.REACT],
   },
-  {
-    title: "Survival - Videojuego 3D Educativo",
-    description:
-      "Videojuego educativo en 3D desarrollado con Unity y C#, diseñado para enseñar conceptos de supervivencia y resolución de problemas en entornos virtuales inmersivos. El juego combina mecánicas de aventura con elementos educativos interactivos.\n\n" +
-      "Proyecto que demuestra la capacidad de combinar desarrollo de videojuegos con objetivos educativos.",
-    github: "https://github.com/Richardguerr/VideoGame_Survival",
-    image: "/projects/survival.png",
-    tags: [TAGS.UNITY, TAGS.CSHARP, TAGS.THREED],
-  },
-];
+]
 ---
 
-
-<div class="flex flex-col gap-y-16">
+<div class="flex flex-col gap-y-24">
   {
-    PROJECTS.map(({ image, title, description, tags, link, github }) => (
-      <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-        <div class="w-full md:w-1/2">
-          <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition-all duration-500 ease-in-out transform shadow-2xl overflow-clip rounded-2xl sm:rounded-2xl md:group-hover:-translate-y-2 md:group-hover:shadow-3xl lg:border-2 lg:border-gray-300/20 dark:lg:border-gray-600/30 lg:hover:border-yellow-400/30 lg:bg-gradient-to-br lg:from-gray-50/50 lg:to-white/30 dark:lg:from-gray-800/50 dark:lg:to-gray-900/30 lg:hover:bg-gray-100/50 dark:lg:hover:bg-gray-800/50">
-            
-            <!-- Efecto de overlay al hover -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 rounded-2xl"></div>
-            
-            <!-- Badge de proyecto -->
-            <div class="absolute top-4 left-4 z-20">
-              <span class="bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                Proyecto
+    PROJECTS.map(({ image, title, description, tags, link, github, badge }, index) => (
+      <article
+        class={`group flex flex-col gap-8 md:items-center ${index % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}
+      >
+        <div class="w-full md:w-[55%]" data-reveal={index % 2 ? "right" : "left"}>
+          <a
+            href={link ?? github}
+            target="_blank"
+            rel="noopener"
+            class="tilt relative block overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-black/10 transition-[box-shadow,border-color] duration-500 dark:border-white/10 dark:bg-gray-900 dark:shadow-black/50 group-hover:border-yellow-400/40 group-hover:shadow-[0_20px_80px_-20px_rgba(250,204,21,0.35)]"
+          >
+            <div class="flex items-center gap-1.5 border-b border-gray-200 bg-gray-100/80 px-4 py-2.5 dark:border-white/10 dark:bg-white/5">
+              <span class="size-2.5 rounded-full bg-red-400/80" />
+              <span class="size-2.5 rounded-full bg-yellow-400/80" />
+              <span class="size-2.5 rounded-full bg-green-400/80" />
+              <span class="ml-3 truncate text-xs text-gray-500 dark:text-gray-400">
+                {(link ?? github ?? "").replace(/^https?:\/\//, "")}
               </span>
             </div>
-            
-            <img
-              alt={title}
-              class="object-cover object-center w-full h-64 transition-all duration-700 sm:h-full md:scale-105 md:group-hover:scale-100 md:group-hover:brightness-110"
-              loading="lazy"
-              src={image}
-              width="600"
-              height="400"
-            />
-            
-            <!-- Efecto de brillo al hover -->
-            <div class="absolute inset-0 bg-yellow-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl mix-blend-overlay"></div>
-          </div>
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img
+                alt={title}
+                class="size-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                loading="lazy"
+                src={image}
+                width="800"
+                height="500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            </div>
+          </a>
         </div>
 
-        <div class="w-full md:w-1/2 md:max-w-lg">
-          <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3 bg-gradient-to-r from-yellow-400 to-yellow-600 bg-clip-text text-transparent">
-            {title}
-          </h3>
-          
-          <div class="flex flex-col gap-6">
-            <ul class="flex flex-row flex-wrap gap-3">
-              {tags.map((tag) => (
-                <li class="group/tag">
-                  <span
-                    class={`flex items-center gap-x-2 rounded-full text-xs font-medium ${tag.class} py-2 px-4 transition-all duration-300 group-hover/tag:scale-105 group-hover/tag:shadow-lg border border-transparent group-hover/tag:border-white/20`}
-                  >
-                    <tag.icon class="size-4 transition-transform group-hover/tag:scale-110" />
-                    {tag.name}
-                  </span>
-                </li>
-              ))}
-            </ul>
+        <div class="w-full md:w-[45%]" data-reveal style="--delay:150ms">
+          <span class="mb-3 inline-block rounded-full border border-yellow-400/40 bg-yellow-400/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-yellow-300">
+            {badge}
+          </span>
+          <h3 class="mb-4 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-white">{title}</h3>
 
-            <div class="text-gray-700 dark:text-gray-300 leading-relaxed text-lg font-light">
-              {description.split('\n\n').map((paragraph, index) => (
-                <p class={`mb-4 ${index === 0 ? 'text-xl font-normal' : ''}`}>
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            <footer class="flex items-end justify-start gap-4 mt-4">
-              {github && (
-                <LinkButton 
-                  href={github} 
-                  target="_blank"
-                  class="group/btn bg-gray-800 hover:bg-gray-900 dark:bg-gray-700 dark:hover:bg-gray-600 text-white px-6 py-3 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-xl"
-                >
-                  <GitHub class="size-5 group-hover/btn:scale-110 transition-transform" />
-                  <span class="font-semibold">Ver Código</span>
-                </LinkButton>
-              )}
-              {link && (
-                <LinkButton 
-                  href={link} 
-                  target="_blank"
-                  class="group/btn bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-gray-900 px-6 py-3 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-xl font-semibold"
-                >
-                  <Link class="size-4 group-hover/btn:scale-110 transition-transform" />
-                  <span>Ver Demo</span>
-                </LinkButton>
-              )}
-            </footer>
+          <div class="mb-5 space-y-3 leading-relaxed text-gray-700 dark:text-gray-300">
+            {description.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
           </div>
+
+          <ul class="mb-6 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li>
+                <span class={`flex items-center gap-x-1.5 rounded-full px-3 py-1.5 text-xs font-medium ring-1 ring-transparent transition hover:-translate-y-0.5 ${tag.class}`}>
+                  <tag.icon class="size-3.5" />
+                  {tag.name}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <footer class="flex flex-wrap gap-3">
+            {link && (
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener"
+                class="group/btn inline-flex items-center gap-2 rounded-xl bg-yellow-400 px-5 py-2.5 font-semibold text-gray-900 transition hover:scale-105 hover:bg-yellow-300"
+              >
+                <Link class="size-4" />
+                Ver demo
+              </a>
+            )}
+            {github && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 rounded-xl border border-gray-300 px-5 py-2.5 font-semibold text-gray-800 transition hover:scale-105 hover:border-gray-900 dark:border-white/15 dark:text-white dark:hover:border-white/40"
+              >
+                <GitHub class="size-4" />
+                Código
+              </a>
+            )}
+          </footer>
         </div>
       </article>
     ))
   }
 </div>
 
+<script>
+  // Inclinación 3D sutil de las capturas al mover el cursor
+  document.addEventListener("astro:page-load", () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    document.querySelectorAll<HTMLElement>(".tilt").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect()
+        const x = (e.clientX - r.left) / r.width - 0.5
+        const y = (e.clientY - r.top) / r.height - 0.5
+        card.style.transform = `perspective(1000px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg)`
+      })
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = ""
+      })
+    })
+  })
+</script>
+
 <style>
-  /* Efectos adicionales de CSS */
-  .shadow-3xl {
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  }
-  
-  /* Smooth scrolling para mejor experiencia */
-  html {
-    scroll-behavior: smooth;
+  .tilt {
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.5s,
+      border-color 0.5s;
+    will-change: transform;
   }
 </style>

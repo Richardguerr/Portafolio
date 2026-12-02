@@ -4,48 +4,98 @@ import Layout from "@/layouts/Layout.astro"
 import AboutMe from "@/components/AboutMe.astro"
 import Briefcase from "@/components/icons/Briefcase.astro"
 import CodeIcon from "@/components/icons/Code.astro"
+import Contact from "@/components/Contact.astro"
 import Experience from "@/components/Experience.astro"
+import GameDev from "@/components/GameDev.astro"
+import Hero from "@/components/Hero.astro"
 import ProfileCheck from "@/components/icons/ProfileCheck.astro"
 import Projects from "@/components/Projects.astro"
+import ScrollActors from "@/components/three/ScrollActors.tsx"
 import SectionContainer from "@/components/SectionContainer.astro"
-import Hero from "@/components/Hero.astro"
+import Services from "@/components/Services.astro"
+import Showroom3D from "@/components/Showroom3D.astro"
+import Testimonials from "@/components/Testimonials.astro"
 import TitleSection from "@/components/TitleSection.astro"
 ---
 
 <Layout
-  title="Porfolio Ricardo Guerrero - Desarrollador y Programador Web Jr"
-  description="Contactame!"
+  title="Ricardo Guerrero — Desarrollador Full Stack y de Videojuegos"
+  description="Portafolio de Ricardo Guerrero: desarrollo web, sistemas en tiempo real, IoT y videojuegos. ¡Contáctame!"
 >
-  <main class="px-4">
-    <SectionContainer class="py-16 md:py-36">
-      <Hero>
-      </slot>
-    </Hero>
-    </SectionContainer>
-    <div class="space-y-24">
-    <SectionContainer id="experiencia">
-      <TitleSection>
-        <Briefcase class="size-8" />
-        Experiencia laboral
-      </TitleSection>
-      <Experience />
+  <main class="px-4 overflow-x-clip">
+    <SectionContainer class="pt-32 pb-16 md:pt-44 md:pb-24">
+      <Hero />
     </SectionContainer>
 
-    <SectionContainer id="proyectos">
-      <TitleSection>
-        <CodeIcon class="size-7" />
-        Proyectos
-      </TitleSection>
-      <Projects />
-    </SectionContainer>
+    <div class="space-y-32">
+      <SectionContainer id="experiencia">
+        <TitleSection eyebrow="Trayectoria">
+          <Briefcase class="size-8" />
+          Experiencia laboral
+        </TitleSection>
+        <Experience />
+      </SectionContainer>
 
-    <SectionContainer id="sobre-mi">
-      <TitleSection>
-        <ProfileCheck class="size-8" />
-        Sobre mí
-      </TitleSection>
-      <AboutMe />
-    </SectionContainer>
-  </div>
+      <SectionContainer id="proyectos">
+        <TitleSection eyebrow="Portafolio" subtitle="Productos reales, en producción y usados por personas reales.">
+          <CodeIcon class="size-7" />
+          Proyectos
+        </TitleSection>
+        <Projects />
+      </SectionContainer>
+
+      <SectionContainer id="showroom">
+        <TitleSection
+          eyebrow="Experiencias 3D"
+          subtitle="Modelos interactivos que tus clientes pueden girar, acercar y personalizar antes de comprar. Ideal para catálogos como Eleva o tiendas online."
+        >
+          🧊 Showroom 3D
+        </TitleSection>
+        <Showroom3D />
+      </SectionContainer>
+
+      <SectionContainer id="servicios">
+        <TitleSection eyebrow="Servicios" subtitle="De la idea al lanzamiento: diseño, desarrollo y despliegue.">
+          ✨ ¿En qué te puedo ayudar?
+        </TitleSection>
+        <Services />
+      </SectionContainer>
+
+      <SectionContainer id="videojuegos">
+        <TitleSection
+          eyebrow="Game dev"
+          subtitle="Además de la web, creo videojuegos: mundos 3D, mecánicas y lógica de juego con Unity y C#."
+        >
+          🎮 Desarrollo de videojuegos
+        </TitleSection>
+        <GameDev />
+      </SectionContainer>
+
+      <SectionContainer id="resenas" class="!max-w-none">
+        <div class="container mx-auto md:max-w-2xl lg:max-w-4xl">
+          <TitleSection eyebrow="Reseñas" subtitle="Lo que dicen quienes han trabajado conmigo.">
+            💬 Clientes felices
+          </TitleSection>
+        </div>
+        <Testimonials />
+      </SectionContainer>
+
+      <SectionContainer id="sobre-mi">
+        <TitleSection eyebrow="Quién soy">
+          <ProfileCheck class="size-8" />
+          Sobre mí
+        </TitleSection>
+        <AboutMe />
+      </SectionContainer>
+
+      <SectionContainer id="contacto">
+        <TitleSection eyebrow="Contacto">
+          📬 Hablemos de tu proyecto
+        </TitleSection>
+        <Contact />
+      </SectionContainer>
+    </div>
   </main>
+  <!-- Personajes y objetos 3D de videojuego que cruzan la pantalla entre secciones -->
+  <ScrollActors client:idle />
 </Layout>

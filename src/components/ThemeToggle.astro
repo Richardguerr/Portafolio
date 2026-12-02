@@ -3,36 +3,37 @@ import SunIcon from "./icons/Sun.astro"
 import MoonIcon from "./icons/Moon.astro"
 import SystemIcon from "./icons/System.astro"
 
-const THEMES = ["Light", "Dark", "System"]
+const THEMES = [
+  { id: "dark", label: "Oscuro" },
+  { id: "light", label: "Claro" },
+  { id: "system", label: "Sistema" },
+]
 ---
 
-<div class="relative ml-1 mr-1">
+<div class="relative ml-1 mr-1 shrink-0">
   <button
     transition:persist
     id="theme-toggle-btn"
-    class="appearance-none border-none flex hover:scale-125 transition"
+    class="appearance-none border-none flex p-2 rounded-full hover:bg-white/10 transition"
   >
     <span class="sr-only">Elige el tema</span>
     <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
-    <MoonIcon
-      id="dark"
-      class="theme-toggle-icon absolute size-5 transition-all"
-    />
-    <SystemIcon
-      id="system"
-      class="theme-toggle-icon absolute size-5 transition-all"
-    />
+    <MoonIcon id="dark" class="theme-toggle-icon absolute size-5 transition-all" />
+    <SystemIcon id="system" class="theme-toggle-icon absolute size-5 transition-all" />
   </button>
   <div
     transition:persist
     id="themes-menu"
-    class="absolute hidden scale-80 top-8 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
+    class="absolute hidden top-11 right-0 text-sm p-1 min-w-[8rem] rounded-xl border border-gray-200 bg-white/90 dark:bg-gray-900/90 dark:border-white/10 shadow-[0_3px_20px_rgb(0,0,0,0.3)] backdrop-blur-md"
   >
     <ul>
       {
         THEMES.map((theme) => (
-          <li class="themes-menu-option px-2 py-1.5 cursor-default hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm">
-            {theme}
+          <li
+            data-theme={theme.id}
+            class="themes-menu-option px-3 py-1.5 cursor-pointer hover:bg-gray-200/60 dark:hover:bg-white/10 rounded-lg"
+          >
+            {theme.label}
           </li>
         ))
       }
@@ -51,7 +52,6 @@ const THEMES = ["Light", "Dark", "System"]
       transform: scale(0.8);
       opacity: 0;
     }
-
     to {
       transform: scale(1);
       opacity: 1;
@@ -64,15 +64,8 @@ const THEMES = ["Light", "Dark", "System"]
   const matchMedia = window.matchMedia("(prefers-color-scheme: dark)")
   const themesMenu = document.getElementById("themes-menu")
 
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined") {
-      return localStorage.getItem("theme") ?? "system"
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light"
-  }
+  // El tema oscuro es el predeterminado
+  const getThemePreference = () => localStorage.getItem("theme") ?? "dark"
 
   const updateIcon = (themePreference) => {
     document.querySelectorAll(".theme-toggle-icon").forEach((element) => {
@@ -81,18 +74,13 @@ const THEMES = ["Light", "Dark", "System"]
   }
 
   const updateTheme = () => {
-    if (remove != null) {
-      remove()
-    }
+    if (remove != null) remove()
     matchMedia.addEventListener("change", updateTheme)
-    remove = () => {
-      matchMedia.removeEventListener("change", updateTheme)
-    }
+    remove = () => matchMedia.removeEventListener("change", updateTheme)
 
     const themePreference = getThemePreference()
     const isDark =
-      themePreference === "dark" ||
-      (themePreference === "system" && matchMedia.matches)
+      themePreference === "dark" || (themePreference === "system" && matchMedia.matches)
 
     updateIcon(themePreference)
     document.documentElement.classList[isDark ? "add" : "remove"]("dark")
@@ -104,19 +92,18 @@ const THEMES = ["Light", "Dark", "System"]
 
   document.getElementById("theme-toggle-btn").addEventListener("click", (e) => {
     e.stopPropagation()
-    const isClosed = !themesMenu.classList.contains("open")
-    themesMenu.classList[isClosed ? "add" : "remove"]("open")
+    themesMenu.classList.toggle("open")
   })
 
   document.querySelectorAll(".themes-menu-option").forEach((element) => {
     element.addEventListener("click", (e) => {
-      localStorage.setItem("theme", e.target.innerText.toLowerCase().trim())
+      localStorage.setItem("theme", e.currentTarget.dataset.theme)
       updateTheme()
     })
   })
 
-  document.addEventListener('astro:after-swap', () => {
-    updateTheme();
-    window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+  document.addEventListener("astro:after-swap", () => {
+    updateTheme()
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
   })
 </script>

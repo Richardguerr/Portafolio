@@ -55,10 +55,14 @@ const EXPERIENCE = [
 ];
 ---
 
-<ol class="relative mt-16 space-y-2">
+<ol class="relative mt-4 space-y-2">
   {
-    EXPERIENCE.map((experience) => (
-      <li class="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 rounded-xl transition-all duration-300">
+    EXPERIENCE.map((experience, i) => (
+      <li
+        data-reveal
+        style={`--delay:${i * 80}ms`}
+        class="rounded-2xl transition-colors duration-300 hover:bg-white/60 dark:hover:bg-white/[0.03]"
+      >
         <ExperienceItem {...experience} />
       </li>
     ))

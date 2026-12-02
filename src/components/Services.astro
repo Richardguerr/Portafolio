@@ -1,0 +1,64 @@
+---
+const SERVICES = [
+  {
+    icon: "🌐",
+    title: "Sitios y aplicaciones web",
+    description:
+      "Landing pages, catálogos, e-commerce y paneles administrativos rápidos, accesibles y listos para crecer.",
+    stack: ["React", "Next.js", "Astro", "Three.js"],
+    accent: "from-yellow-400/30",
+  },
+  {
+    icon: "⚙️",
+    title: "Backend y tiempo real",
+    description:
+      "APIs, WebSockets, workers asíncronos e integraciones de pago y firma digital con arquitecturas escalables.",
+    stack: ["FastAPI", "Node.js", "Go", "PostgreSQL"],
+    accent: "from-sky-400/30",
+  },
+  {
+    icon: "🎮",
+    title: "Desarrollo de videojuegos",
+    description:
+      "Juegos 2D/3D, experiencias educativas y prototipos jugables: mecánicas, físicas, UI y lógica de juego.",
+    stack: ["Unity", "C#", "3D", "WebGL"],
+    accent: "from-violet-500/30",
+  },
+  {
+    icon: "📡",
+    title: "IoT y microservicios",
+    description:
+      "Captura y visualización de datos de sensores en tiempo real con servicios desacoplados y contenedores.",
+    stack: ["Docker", "Microservicios", "MQTT", "Dashboards"],
+    accent: "from-emerald-400/30",
+  },
+]
+---
+
+<div class="grid gap-5 sm:grid-cols-2">
+  {
+    SERVICES.map((service, i) => (
+      <article
+        data-reveal
+        style={`--delay:${i * 100}ms`}
+        class="spotlight group overflow-hidden rounded-3xl border border-gray-200 bg-white/70 p-7 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-yellow-400/40 dark:border-white/10 dark:bg-white/[0.03]"
+      >
+        <div
+          class={`pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-gradient-to-br ${service.accent} to-transparent blur-2xl transition-transform duration-700 group-hover:scale-150`}
+        />
+        <div class="mb-5 grid size-14 place-items-center rounded-2xl border border-gray-200 bg-white text-3xl shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 dark:border-white/10 dark:bg-white/5">
+          {service.icon}
+        </div>
+        <h3 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">{service.title}</h3>
+        <p class="mb-5 text-gray-600 dark:text-gray-400">{service.description}</p>
+        <ul class="flex flex-wrap gap-2">
+          {service.stack.map((item) => (
+            <li class="rounded-full bg-gray-900/5 px-3 py-1 font-mono text-xs text-gray-700 dark:bg-white/5 dark:text-gray-300">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))
+  }
+</div>
