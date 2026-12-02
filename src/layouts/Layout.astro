@@ -1,16 +1,20 @@
 ---
 import "@fontsource-variable/onest"
+import "@fontsource-variable/space-grotesk"
 
 import Header from "../components/Header.astro"
 import Footer from "../components/Footer.astro"
+import IntroLoader from "../components/IntroLoader.astro"
 import { ViewTransitions } from "astro:transitions"
 
 interface Props {
   title: string
   description: string
+  /** Muestra la intro con el nombre al cargar */
+  intro?: boolean
 }
 
-const { description, title } = Astro.props
+const { description, title, intro = false } = Astro.props
 ---
 
 <!doctype html>
@@ -19,62 +23,36 @@ const { description, title } = Astro.props
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#05060f" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <title>{title}</title>
-    <!-- Tema oscuro por defecto: solo se usa el claro si el usuario lo eligió -->
     <script is:inline>
-      ;(function () {
-        const theme = localStorage.getItem("theme")
-        const isLight =
-          theme === "light" ||
-          (theme === "system" && window.matchMedia("(prefers-color-scheme: light)").matches)
-        document.documentElement.classList.toggle("dark", !isLight)
-        document.documentElement.classList.add("js")
-      })()
+      document.documentElement.classList.add("js")
     </script>
     <ViewTransitions />
   </head>
 
-  <body class="relative text-gray-900 dark:text-white bg-gray-50 dark:bg-[#05060f]">
+  <body class="bg-black text-white antialiased">
+    {intro && <IntroLoader />}
     <!-- Barra de progreso de scroll -->
-    <div
-      id="scroll-progress"
-      class="fixed top-0 left-0 z-50 h-[3px] w-full origin-left bg-gradient-to-r from-yellow-300 via-amber-400 to-violet-500"
+    <div id="scroll-progress" class="fixed left-0 top-0 z-[70] h-px w-full origin-left bg-white/70"></div>
+
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-medium focus:text-black"
     >
-    </div>
+      Saltar al contenido
+    </a>
 
-    <!-- Fondo animado -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-[-2] overflow-hidden">
-      <div class="absolute inset-0 bg-grid"></div>
-      <div
-        class="absolute -top-40 -left-32 size-[34rem] rounded-full bg-violet-600/20 dark:bg-violet-600/25 blur-[120px] animate-blob"
-      >
-      </div>
-      <div
-        class="absolute top-1/3 -right-40 size-[30rem] rounded-full bg-amber-400/20 dark:bg-amber-500/10 blur-[120px] animate-blob [animation-delay:-6s]"
-      >
-      </div>
-      <div
-        class="absolute -bottom-40 left-1/4 size-[28rem] rounded-full bg-sky-500/10 dark:bg-indigo-500/15 blur-[120px] animate-blob [animation-delay:-12s]"
-      >
-      </div>
+    <!-- Marco: líneas verticales finas que recorren toda la página -->
+    <div class="frame relative mx-auto max-w-[1400px] border-x border-white/10">
+      <Header />
+      <slot />
+      <Footer />
     </div>
-
-    <!-- Luz que sigue al cursor -->
-    <div
-      id="cursor-glow"
-      aria-hidden="true"
-      class="pointer-events-none fixed z-[-1] hidden size-[500px] rounded-full bg-violet-500/10 blur-[100px] md:block dark:bg-violet-400/10"
-    >
-    </div>
-
-    <Header />
-    <slot />
-    <Footer />
 
     <script>
       const initReveal = () => {
@@ -92,32 +70,23 @@ const { description, title } = Astro.props
               }
             })
           },
-          { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+          { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
         )
         items.forEach((el) => observer.observe(el))
       }
 
-      const initScrollEffects = () => {
+      const initScrollProgress = () => {
         const bar = document.getElementById("scroll-progress")
-        const glow = document.getElementById("cursor-glow")
         const onScroll = () => {
           const max = document.documentElement.scrollHeight - window.innerHeight
-          const progress = max > 0 ? window.scrollY / max : 0
-          if (bar) bar.style.transform = `scaleX(${progress})`
-          document.documentElement.style.setProperty("--scroll", String(window.scrollY))
+          if (bar) bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
         }
         onScroll()
         window.addEventListener("scroll", onScroll, { passive: true })
+      }
 
-        window.addEventListener(
-          "pointermove",
-          (e) => {
-            if (glow) glow.style.transform = `translate(${e.clientX - 250}px, ${e.clientY - 250}px)`
-          },
-          { passive: true }
-        )
-
-        // Efecto de luz en tarjetas (.spotlight)
+      // Luz sutil que sigue al cursor dentro de las tarjetas (.spotlight)
+      const initSpotlight = () => {
         document.querySelectorAll<HTMLElement>(".spotlight").forEach((card) => {
           card.addEventListener("pointermove", (e) => {
             const rect = card.getBoundingClientRect()
@@ -129,76 +98,143 @@ const { description, title } = Astro.props
 
       document.addEventListener("astro:page-load", () => {
         initReveal()
-        initScrollEffects()
+        initScrollProgress()
+        initSpotlight()
       })
     </script>
 
     <style is:global>
       :root {
         color-scheme: dark;
-      }
-      html:not(.dark) {
-        color-scheme: light;
+        --line: rgb(255 255 255 / 0.1);
       }
 
       html {
         font-family: "Onest Variable", system-ui, sans-serif;
         scroll-behavior: smooth;
+        background: #000;
       }
 
       body {
-        display: flex;
-        flex-direction: column;
         min-height: 100vh;
         overflow-x: hidden;
       }
 
       ::selection {
-        background: rgb(250 204 21 / 0.35);
+        background: rgb(255 255 255 / 0.25);
       }
 
-      #cursor-glow {
-        left: 0;
-        top: 0;
-        transition: transform 0.25s ease-out;
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Space Grotesk Variable", "Onest Variable", system-ui, sans-serif;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      p {
+        text-wrap: pretty;
       }
 
       #scroll-progress {
         transform: scaleX(0);
       }
 
-      .bg-grid {
-        background-image:
-          linear-gradient(to right, rgb(0 0 0 / 0.04) 1px, transparent 1px),
-          linear-gradient(to bottom, rgb(0 0 0 / 0.04) 1px, transparent 1px);
-        background-size: 56px 56px;
-        mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+      /* Foco visible para navegación con teclado */
+      :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+        outline: 2px solid #fcd34d;
+        outline-offset: 3px;
+        border-radius: 9999px;
       }
-      .dark .bg-grid {
-        background-image:
-          linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-          linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+      :where(input, textarea):focus-visible {
+        border-radius: 0.75rem;
+      }
+
+      button:not(:disabled),
+      [role="button"],
+      summary {
+        cursor: pointer;
+      }
+
+      /* ---------- Piezas del lenguaje visual ---------- */
+
+      /* Franja rayada entre secciones, con marcas "+" en las esquinas */
+      .hatch {
+        position: relative;
+        height: 2.5rem;
+        border-block: 1px solid var(--line);
+        background-image: repeating-linear-gradient(
+          -45deg,
+          rgb(255 255 255 / 0.07) 0 1px,
+          transparent 1px 9px
+        );
+      }
+      .plus::before,
+      .plus::after {
+        content: "+";
+        position: absolute;
+        font: 300 14px/1 ui-monospace, monospace;
+        color: rgb(255 255 255 / 0.45);
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        pointer-events: none;
+      }
+      .plus::before {
+        left: 0;
+        top: 0;
+      }
+      .plus::after {
+        left: 100%;
+        top: 0;
+      }
+      .plus-bottom::after {
+        top: 100%;
+      }
+
+      /* Título en dos tonos: segunda línea gris */
+      .muted-line {
+        color: #8b8b8b;
+      }
+
+      /* Botón píldora con borde degradado */
+      .pill-outline {
+        position: relative;
+        border-radius: 9999px;
+        background:
+          linear-gradient(#000, #000) padding-box,
+          linear-gradient(120deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.15) 45%, rgb(255 255 255 / 0.7))
+            border-box;
+        border: 1px solid transparent;
+      }
+
+      /* Etiqueta tipo "eyebrow" en mono */
+      .eyebrow {
+        font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #a3a3a3;
       }
 
       /* ---------- Animaciones de aparición al hacer scroll ---------- */
       .js [data-reveal] {
         opacity: 0;
-        transform: translateY(40px);
+        transform: translateY(28px);
         filter: blur(6px);
         transition:
-          opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-          filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+          opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         transition-delay: var(--delay, 0ms);
       }
       .js [data-reveal="left"] {
-        transform: translateX(-60px);
+        transform: translateX(-40px);
       }
       .js [data-reveal="right"] {
-        transform: translateX(60px);
+        transform: translateX(40px);
       }
       .js [data-reveal="zoom"] {
-        transform: scale(0.9);
+        transform: scale(0.96);
       }
       .js [data-reveal].is-visible {
         opacity: 1;
@@ -217,9 +253,9 @@ const { description, title } = Astro.props
         inset: 0;
         border-radius: inherit;
         background: radial-gradient(
-          400px circle at var(--x, 50%) var(--y, 50%),
-          rgb(250 204 21 / 0.12),
-          transparent 40%
+          420px circle at var(--x, 50%) var(--y, 50%),
+          rgb(255 255 255 / 0.06),
+          transparent 45%
         );
         opacity: 0;
         transition: opacity 0.3s;
@@ -228,24 +264,6 @@ const { description, title } = Astro.props
       }
       .spotlight:hover::before {
         opacity: 1;
-      }
-
-      .text-gradient {
-        background: linear-gradient(90deg, #fde047, #f59e0b, #a78bfa, #fde047);
-        background-size: 300% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        animation: gradient-x 8s ease infinite;
-      }
-      @keyframes gradient-x {
-        0%,
-        100% {
-          background-position: 0% 50%;
-        }
-        50% {
-          background-position: 100% 50%;
-        }
       }
 
       @media (prefers-reduced-motion: reduce) {

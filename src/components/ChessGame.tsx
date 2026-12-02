@@ -166,7 +166,7 @@ export default function ChessGame() {
   }, [board])
 
   const status = (() => {
-    if (game.isCheckmate()) return game.turn() === "w" ? "Jaque mate. Gana la IA 🤖" : "¡Jaque mate! Ganaste 🎉"
+    if (game.isCheckmate()) return game.turn() === "w" ? "Jaque mate. Gana la IA" : "¡Jaque mate! Ganaste"
     if (game.isStalemate()) return "Tablas por ahogado"
     if (game.isDraw()) return "Tablas"
     if (thinking) return "La IA está pensando…"
@@ -245,7 +245,7 @@ export default function ChessGame() {
   return (
     <div className="mx-auto grid max-w-4xl items-start gap-6 lg:grid-cols-[1fr_16rem]">
       {/* Tablero */}
-      <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-violet-500/20 via-gray-900/40 to-yellow-400/10 p-3 shadow-[0_30px_80px_-20px_rgba(139,92,246,0.4)] sm:p-4">
+      <div className="rounded-3xl border border-white/10 bg-neutral-950 p-3 sm:p-4">
         <div className="mb-2 flex min-h-6 flex-wrap gap-0.5 px-1 text-lg leading-none text-white/80" aria-label="Piezas capturadas por la IA">
           {captured.byAi.map((g, i) => (
             <span key={i} className="chess-piece-white">{g}</span>
@@ -272,19 +272,19 @@ export default function ChessGame() {
                   onClick={() => onSquareClick(square)}
                   className={[
                     "relative flex min-h-0 min-w-0 items-center justify-center select-none transition-colors duration-150",
-                    dark ? "bg-[#6d5a9c]" : "bg-[#ece4d4]",
+                    dark ? "bg-[#3f3f46]" : "bg-[#a1a1aa]",
                     isLast ? (dark ? "!bg-[#b49a3c]" : "!bg-[#f3e08a]") : "",
-                    isSelected ? "!bg-yellow-400" : "",
+                    isSelected ? "!bg-amber-300" : "",
                     kingInCheck === square ? "!bg-red-500/90" : "",
                   ].join(" ")}
                 >
                   {c === 0 && (
-                    <span className={`absolute left-0.5 top-0 text-[9px] font-bold sm:text-[11px] ${dark ? "text-[#ece4d4]" : "text-[#6d5a9c]"}`}>
+                    <span className={`absolute left-0.5 top-0 text-[9px] font-bold sm:text-[11px] ${dark ? "text-[#a1a1aa]" : "text-[#3f3f46]"}`}>
                       {8 - r}
                     </span>
                   )}
                   {r === 7 && (
-                    <span className={`absolute bottom-0 right-1 text-[9px] font-bold sm:text-[11px] ${dark ? "text-[#ece4d4]" : "text-[#6d5a9c]"}`}>
+                    <span className={`absolute bottom-0 right-1 text-[9px] font-bold sm:text-[11px] ${dark ? "text-[#a1a1aa]" : "text-[#3f3f46]"}`}>
                       {FILES[c]}
                     </span>
                   )}
@@ -317,22 +317,22 @@ export default function ChessGame() {
       </div>
 
       {/* Panel lateral */}
-      <aside className="space-y-4 rounded-3xl border border-gray-200 bg-white/70 p-5 backdrop-blur dark:border-white/10 dark:bg-white/[0.04]">
+      <aside className="space-y-4 rounded-3xl border border-white/10 bg-neutral-950 p-5">
         <p
           aria-live="polite"
           className={`rounded-xl px-3 py-2 text-center text-sm font-semibold ${
             game.isGameOver()
-              ? "bg-yellow-400 text-gray-900"
-              : "bg-gray-900/5 text-gray-800 dark:bg-white/10 dark:text-white"
+              ? "bg-amber-300 text-black"
+              : "bg-white/10 text-white"
           }`}
         >
-          {thinking && <span className="mr-2 inline-block size-2 animate-ping rounded-full bg-violet-400" />}
+          {thinking && <span className="mr-2 inline-block size-2 animate-ping rounded-full bg-amber-300" />}
           {status}
         </p>
 
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Dificultad</p>
-          <div className="grid grid-cols-3 gap-1 rounded-xl bg-gray-900/5 p-1 dark:bg-white/5">
+          <p className="mb-2 eyebrow !text-[11px]">Dificultad</p>
+          <div className="grid grid-cols-3 gap-1 rounded-xl bg-white/5 p-1">
             {LEVELS.map((l) => (
               <button
                 key={l.id}
@@ -340,8 +340,8 @@ export default function ChessGame() {
                 onClick={() => setLevel(l.id)}
                 className={`rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
                   level === l.id
-                    ? "bg-violet-500 text-white shadow"
-                    : "text-gray-700 hover:bg-gray-900/5 dark:text-gray-300 dark:hover:bg-white/10"
+                    ? "bg-white text-black shadow"
+                    : "text-neutral-400 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {l.label}
@@ -356,9 +356,9 @@ export default function ChessGame() {
             ["Tablas", score.draws],
             ["IA", score.ai],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl bg-gray-900/5 py-2 dark:bg-white/5">
-              <p className="text-xl font-bold text-gray-900 dark:text-white">{value}</p>
-              <p className="text-[11px] text-gray-500 dark:text-gray-400">{label}</p>
+            <div key={label} className="rounded-xl bg-white/5 py-2">
+              <p className="text-xl font-bold text-white">{value}</p>
+              <p className="text-[11px] text-neutral-500">{label}</p>
             </div>
           ))}
         </div>
@@ -368,26 +368,26 @@ export default function ChessGame() {
             type="button"
             onClick={undo}
             disabled={thinking || history.length === 0}
-            className="rounded-xl border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-800 transition hover:bg-gray-900/5 disabled:opacity-40 dark:border-white/15 dark:text-white dark:hover:bg-white/10"
+            className="rounded-xl border border-white/15 px-3 py-2 text-sm font-medium text-white transition hover:bg-white/10 disabled:opacity-40"
           >
             ↶ Deshacer
           </button>
           <button
             type="button"
             onClick={reset}
-            className="rounded-xl bg-yellow-400 px-3 py-2 text-sm font-semibold text-gray-900 transition hover:bg-yellow-300"
+            className="rounded-xl bg-white px-3 py-2 text-sm font-medium text-black transition hover:bg-neutral-200"
           >
             Nueva partida
           </button>
         </div>
 
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Jugadas</p>
-          <ol className="max-h-40 overflow-y-auto rounded-xl bg-gray-900/5 p-2 font-mono text-xs text-gray-700 dark:bg-white/5 dark:text-gray-300">
-            {moveRows.length === 0 && <li className="text-gray-500">Aún no hay jugadas</li>}
+          <p className="mb-2 eyebrow !text-[11px]">Jugadas</p>
+          <ol className="max-h-40 overflow-y-auto rounded-xl bg-white/5 p-2 font-mono text-xs text-neutral-300">
+            {moveRows.length === 0 && <li className="text-neutral-500">Aún no hay jugadas</li>}
             {moveRows.map(([w, b], i) => (
               <li key={i} className="grid grid-cols-[2rem_1fr_1fr] py-0.5">
-                <span className="text-gray-500">{i + 1}.</span>
+                <span className="text-neutral-500">{i + 1}.</span>
                 <span>{w}</span>
                 <span>{b ?? ""}</span>
               </li>

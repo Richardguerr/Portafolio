@@ -1,69 +1,57 @@
 ---
-const personalImageAlt = "Ricardo Guerrero";
+const FACTS = [
+  { k: "Formación", v: "Ingeniero de Sistemas · UPTC" },
+  { k: "Lenguajes", v: "Java, JavaScript, TypeScript, Python, C#" },
+  { k: "Backend", v: "Spring Boot, Node.js, FastAPI, SQL y NoSQL" },
+  { k: "Enfoque", v: "Alta concurrencia, IoT y microservicios" },
+]
 ---
 
-<article
-  data-reveal
-  class="flex flex-col items-center justify-center gap-8 text-gray-700 dark:text-gray-300 md:flex-row"
->
-  <div
-    class="[&>p]:mb-4 [&>p>strong]:text-amber-600 dark:[&>p>strong]:text-yellow-200 [&>p>strong]:font-normal [&>p>strong]:font-mono text-pretty order-2 md:order-1"
-  >
-    <p>
-      Ingeniero de Sistemas de la Universidad Pedagógica y Tecnológica de
-      Colombia,
-      <strong
-        >especializado en desarrollo de software con experiencia comprobada en
-        entornos tecnológicos de alta exigencia</strong
-      >.
-    </p>
-
-    <p>
-      Poseo un stack tecnológico robusto que incluye <strong
-        >Java, JavaScript, Python, R y C#</strong
-      >, complementado con expertise en tecnologías web modernas como <strong
-        >HTML, CSS, Spring Boot, Node.js y TypeScript</strong
-      >. Domino tanto bases de datos SQL como NoSQL, aplicando estas tecnologías
-      en arquitecturas escalables.
-    </p>
-
-    <p>
-      Mi experiencia abarca el desarrollo de <strong
-        >sistemas de subastas de alta concurrencia</strong
-      > y
-      <strong>soluciones IoT basadas en microservicios</strong>, donde he
-      liderado implementaciones que manejan grandes volúmenes de datos y
-      requieren alta disponibilidad. Cuento con certificaciones especializadas
-      que respaldan mis competencias técnicas en el sector financiero y
-      tecnológico.
-    </p>
-
-    <p>
-      Como desarrollador, me enfoco en la creación y optimización de
-      aplicaciones empresariales utilizando arquitecturas modernas y mejores
-      prácticas. Mi enfoque combina profundos conocimientos técnicos con
-      metodologías ágiles, priorizando la calidad del código, la escalabilidad
-      de las soluciones y la colaboración efectiva en equipos
-      multidisciplinarios.
-    </p>
-
-    <p>
-      <strong>
-        Mi objetivo es liderar el desarrollo de soluciones tecnológicas
-        innovadoras que generen valor estratégico, manteniendo el equilibrio
-        entre excelencia técnica y objetivos de negocio en organizaciones de
-        alto desempeño.
-      </strong>
+<article data-reveal class="grid gap-12 md:grid-cols-[300px_1fr] md:gap-16">
+  <div class="relative mx-auto w-64 md:mx-0 md:w-full">
+    <div class="overflow-hidden rounded-3xl border border-white/10 bg-neutral-950 p-2">
+      <img
+        width="600"
+        height="600"
+        src="/ricardo-profile.jpeg"
+        alt="Ricardo Guerrero"
+        loading="lazy"
+        class="aspect-square w-full rounded-2xl object-cover grayscale transition duration-700 hover:grayscale-0"
+      />
+    </div>
+    <p class="mt-4 flex items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 md:justify-start">
+      <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span></span>
+      Colombia · remoto
     </p>
   </div>
 
-  <img
-    width="200"
-    height="200"
-    src="/ricardo-profile.jpeg"
-    alt={personalImageAlt}
-    class="order-1 object-cover w-64 h-full p-1 md:order-2 rotate-3 transition-transform duration-500 hover:rotate-0 hover:scale-105 lg:p-2 lg:w-64 aspect-square rounded-2xl bg-black/20 dark:bg-yellow-500/5 ring-1 ring-black/70 dark:ring-white/20 shadow-[0_20px_60px_-15px_rgba(139,92,246,0.5)]"
-    style="object-position: 50% 50%"
-  />
-</article>
+  <div>
+    <div class="space-y-5 text-lg leading-relaxed text-neutral-400 [&_strong]:font-normal [&_strong]:text-white">
+      <p>
+        Ingeniero de Sistemas de la Universidad Pedagógica y Tecnológica de Colombia,
+        <strong>especializado en desarrollo de software en entornos tecnológicos de alta exigencia</strong>.
+      </p>
+      <p>
+        He construido <strong>sistemas de subastas de alta concurrencia</strong> y
+        <strong>soluciones IoT basadas en microservicios</strong>, que manejan grandes volúmenes de datos y requieren
+        alta disponibilidad. Combino conocimiento técnico con metodologías ágiles, priorizando la calidad del código,
+        la escalabilidad y el trabajo en equipo.
+      </p>
+      <p>
+        <strong>Mi objetivo: crear soluciones que generen valor real</strong>, equilibrando excelencia técnica y
+        objetivos de negocio.
+      </p>
+    </div>
 
+    <dl class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
+      {
+        FACTS.map(({ k, v }) => (
+          <div class="bg-black p-5">
+            <dt class="eyebrow mb-2">{k}</dt>
+            <dd class="text-sm text-neutral-200">{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</article>

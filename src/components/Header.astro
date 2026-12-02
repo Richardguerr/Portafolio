@@ -1,5 +1,5 @@
 ---
-import ThemeToggle from "./ThemeToggle.astro"
+import { ChevronsRight, Menu } from "lucide-react"
 
 const navItems = [
   { title: "Experiencia", label: "experiencia", url: "/#experiencia" },
@@ -7,73 +7,95 @@ const navItems = [
   { title: "3D", label: "showroom", url: "/#showroom" },
   { title: "Servicios", label: "servicios", url: "/#servicios" },
   { title: "Videojuegos", label: "videojuegos", url: "/#videojuegos" },
+  { title: "Ajedrez", label: "ajedrez", url: "/#ajedrez" },
   { title: "Reseñas", label: "resenas", url: "/#resenas" },
-  { title: "Sobre mí", label: "sobre-mi", url: "/#sobre-mi" },
 ]
 ---
 
-<header class="fixed top-0 z-40 flex items-center justify-center w-full px-3 mx-auto mt-3">
-  <nav
-    id="main-nav"
-    class="flex items-center max-w-full gap-1 px-2 py-1 text-sm font-medium transition-all duration-500 border border-transparent rounded-full text-gray-600 dark:text-gray-300"
-  >
-    <div id="nav-links" class="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none]">
-    {
-      navItems.map((link) => (
-        <a
-          class="nav-link relative block px-3 py-2 rounded-full whitespace-nowrap transition hover:text-gray-900 dark:hover:text-white"
-          aria-label={link.label}
-          href={link.url}
-        >
-          {link.title}
-        </a>
-      ))
-    }
-    <a
-      href="/#contacto"
-      aria-label="contacto"
-      class="nav-link ml-1 whitespace-nowrap rounded-full bg-yellow-400 px-4 py-2 font-semibold text-gray-900 transition hover:bg-yellow-300 hover:shadow-[0_0_20px_rgba(250,204,21,0.5)]"
-    >
-      Contacto
+<header id="site-header" class="plus plus-bottom sticky top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur-xl">
+  <div class="flex h-16 items-center justify-between gap-4 px-5 md:px-8">
+    <a href="/#" class="flex items-center gap-2.5" aria-label="Ricardo Guerrero — inicio">
+      <span class="grid size-8 place-items-center rounded-lg bg-white font-display text-sm font-bold tracking-tight text-black">RG</span>
+      <span class="hidden font-display text-[15px] font-medium tracking-tight sm:block">Ricardo Guerrero</span>
     </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-1 lg:flex">
+      {
+        navItems.map((link) => (
+          <a
+            class="nav-link rounded-full px-3.5 py-2 text-sm text-neutral-400 transition-colors hover:text-white"
+            aria-label={link.label}
+            href={link.url}
+          >
+            {link.title}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/#contacto"
+        aria-label="contacto"
+        class="nav-link pill-outline group inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium uppercase tracking-wider text-white"
+      >
+        Hablemos
+        <ChevronsRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      </a>
+
+      <!-- Menú móvil -->
+      <details class="relative lg:hidden">
+        <summary
+          class="grid size-10 list-none place-items-center rounded-full border border-white/10 text-neutral-300 [&::-webkit-details-marker]:hidden"
+          aria-label="Abrir menú"
+        >
+          <Menu className="size-5" aria-hidden="true" />
+        </summary>
+        <nav
+          aria-label="Menú móvil"
+          class="absolute right-0 top-12 w-52 rounded-2xl border border-white/10 bg-neutral-950/95 p-2 shadow-2xl backdrop-blur-xl"
+        >
+          {
+            navItems.map((link) => (
+              <a href={link.url} class="mobile-link block rounded-xl px-3 py-2.5 text-sm text-neutral-300 hover:bg-white/5 hover:text-white">
+                {link.title}
+              </a>
+            ))
+          }
+          <a href="/#sobre-mi" class="mobile-link block rounded-xl px-3 py-2.5 text-sm text-neutral-300 hover:bg-white/5 hover:text-white">Sobre mí</a>
+        </nav>
+      </details>
     </div>
-    <ThemeToggle />
-  </nav>
+  </div>
 </header>
 
 <script>
   document.addEventListener("astro:page-load", () => {
-    const nav = document.getElementById("main-nav")
     const sections = document.querySelectorAll("section[id]")
-    const navLinks = document.querySelectorAll<HTMLAnchorElement>("header nav a.nav-link")
+    const navLinks = document.querySelectorAll<HTMLAnchorElement>("#site-header a.nav-link")
+    const menu = document.querySelector<HTMLDetailsElement>("#site-header details")
 
-    const onScroll = () => nav?.classList.toggle("scrolled", window.scrollY > 40)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
+    document.querySelectorAll(".mobile-link").forEach((a) => a.addEventListener("click", () => menu?.removeAttribute("open")))
+    document.addEventListener("click", (e) => {
+      if (menu && !menu.contains(e.target as Node)) menu.removeAttribute("open")
+    })
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return
-          navLinks.forEach((item) => {
-            item.classList.toggle("active", item.getAttribute("aria-label") === entry.target.id)
-          })
+          navLinks.forEach((item) => item.classList.toggle("active", item.getAttribute("aria-label") === entry.target.id))
         })
       },
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-45% 0px -50% 0px" },
     )
     sections.forEach((section) => observer.observe(section))
   })
 </script>
 
 <style is:global>
-  #nav-links::-webkit-scrollbar {
-    display: none;
-  }
-  #main-nav.scrolled {
-    @apply bg-white/70 dark:bg-gray-900/60 backdrop-blur-xl border-gray-200 dark:border-white/10 shadow-lg shadow-black/10;
-  }
-  #main-nav .nav-link.active:not(.bg-yellow-400) {
-    @apply text-gray-900 dark:text-white bg-gray-900/5 dark:bg-white/10;
+  #site-header .nav-link.active:not(.pill-outline) {
+    color: #fff;
+    background: rgb(255 255 255 / 0.06);
   }
 </style>

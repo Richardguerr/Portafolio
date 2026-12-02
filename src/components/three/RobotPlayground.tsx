@@ -2,21 +2,22 @@ import { Suspense, useEffect, useRef, useState } from "react"
 import { Canvas } from "@react-three/fiber"
 import { ContactShadows, OrbitControls, useAnimations, useGLTF } from "@react-three/drei"
 import { LoopOnce, type Group, type Mesh } from "three"
+import { ArrowBigUp, Check, Footprints, Gamepad2, Hand, Music, Smile, Swords, ThumbsUp, X, type LucideIcon } from "lucide-react"
 import { LoaderOverlay, Placeholder, StudioEnvironment, useInView, useMounted } from "./shared"
 
 // RobotExpressive por Tomás Laulhé (Quaternius), CC0 — repositorio de ejemplos de three.js
 const URL = "/models/RobotExpressive.glb"
 
-const ACTIONS = [
-  { id: "Idle", label: "😐 Reposo", loop: true },
-  { id: "Dance", label: "🕺 Bailar", loop: true },
-  { id: "Wave", label: "👋 Saludar", loop: false },
-  { id: "Running", label: "🏃 Correr", loop: true },
-  { id: "Jump", label: "🦘 Saltar", loop: false },
-  { id: "Punch", label: "🥊 Golpe", loop: false },
-  { id: "ThumbsUp", label: "👍 Genial", loop: false },
-  { id: "Yes", label: "✅ Sí", loop: false },
-  { id: "No", label: "❌ No", loop: false },
+const ACTIONS: { id: string; label: string; icon: LucideIcon; loop: boolean }[] = [
+  { id: "Idle", label: "Reposo", icon: Smile, loop: true },
+  { id: "Dance", label: "Bailar", icon: Music, loop: true },
+  { id: "Wave", label: "Saludar", icon: Hand, loop: false },
+  { id: "Running", label: "Correr", icon: Footprints, loop: true },
+  { id: "Jump", label: "Saltar", icon: ArrowBigUp, loop: false },
+  { id: "Punch", label: "Golpe", icon: Swords, loop: false },
+  { id: "ThumbsUp", label: "Genial", icon: ThumbsUp, loop: false },
+  { id: "Yes", label: "Sí", icon: Check, loop: false },
+  { id: "No", label: "No", icon: X, loop: false },
 ]
 
 const EXPRESSIONS = [
@@ -86,7 +87,7 @@ export default function RobotPlayground() {
     <div className="grid gap-5 lg:grid-cols-[1fr_16rem]">
       <div
         ref={ref}
-        className="relative h-[24rem] overflow-hidden rounded-3xl border border-violet-500/20 bg-[radial-gradient(ellipse_at_bottom,rgba(250,204,21,0.15),rgba(5,6,15,0.95)_70%)] sm:h-[28rem]"
+        className="relative h-[24rem] overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.08),#050505_70%)] sm:h-[28rem]"
       >
         {mounted ? (
           <Canvas
@@ -109,36 +110,38 @@ export default function RobotPlayground() {
           <Placeholder className="size-full" />
         )}
         <LoaderOverlay />
-        <div className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/40 px-3 py-1 text-xs font-medium text-white/80 backdrop-blur">
-          🎮 Personaje animado · arrastra para rodearlo
+        <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1 text-xs font-medium text-white/80 backdrop-blur">
+          <Gamepad2 className="size-3.5" aria-hidden="true" /> Personaje animado · arrastra para rodearlo
         </div>
       </div>
 
-      <aside className="space-y-4 rounded-3xl border border-gray-200 bg-white/70 p-5 backdrop-blur dark:border-white/10 dark:bg-white/[0.04]">
+      <aside className="space-y-4 rounded-3xl border border-white/10 bg-neutral-950 p-5">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Animaciones</p>
+          <p className="mb-2 eyebrow !text-[11px]">Animaciones</p>
           <div className="grid grid-cols-3 gap-1.5 lg:grid-cols-2">
             {ACTIONS.map((a) => (
               <button
                 key={a.id}
                 type="button"
                 onClick={() => setAction(a.id)}
-                className={`rounded-xl px-2 py-2 text-xs font-semibold transition ${
+                aria-pressed={action === a.id}
+                className={`flex min-h-9 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-semibold transition ${
                   action === a.id
-                    ? "bg-violet-500 text-white shadow-[0_0_20px_rgba(139,92,246,0.5)]"
-                    : "bg-gray-900/5 text-gray-700 hover:bg-gray-900/10 dark:bg-white/5 dark:text-gray-200 dark:hover:bg-white/10"
+                    ? "bg-white text-black"
+                    : "bg-white/5 text-neutral-300 hover:bg-white/10"
                 }`}
               >
+                <a.icon className="size-3.5 shrink-0" aria-hidden="true" />
                 {a.label}
               </button>
             ))}
           </div>
         </div>
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Expresión facial</p>
+          <p className="mb-2 eyebrow !text-[11px]">Expresión facial</p>
           <div className="space-y-2">
             {EXPRESSIONS.map((e) => (
-              <label key={e.id} className="flex items-center gap-3 text-xs text-gray-700 dark:text-gray-300">
+              <label key={e.id} className="flex items-center gap-3 text-xs text-neutral-300">
                 <span className="w-16">{e.label}</span>
                 <input
                   type="range"
@@ -147,13 +150,13 @@ export default function RobotPlayground() {
                   step={0.01}
                   value={expressions[e.id]}
                   onChange={(ev) => setExpressions((s) => ({ ...s, [e.id]: Number(ev.target.value) }))}
-                  className="w-full accent-violet-500"
+                  className="w-full accent-white"
                 />
               </label>
             ))}
           </div>
         </div>
-        <p className="text-xs text-gray-500 dark:text-gray-400">
+        <p className="text-xs text-neutral-500">
           Así se integra un personaje de juego (rig, animaciones y blend shapes) directamente en la web con WebGL.
         </p>
       </aside>

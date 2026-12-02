@@ -45,7 +45,7 @@ export function LoaderOverlay() {
     <div className="pointer-events-none absolute inset-0 grid place-items-center">
       <div className="flex flex-col items-center gap-2 text-xs font-medium text-white/80">
         <div className="h-1.5 w-32 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full bg-gradient-to-r from-yellow-300 to-violet-500 transition-[width]" style={{ width: `${progress}%` }} />
+          <div className="h-full bg-white transition-[width]" style={{ width: `${progress}%` }} />
         </div>
         Cargando modelo… {Math.round(progress)}%
       </div>

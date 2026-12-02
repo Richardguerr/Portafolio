@@ -1,0 +1,278 @@
+---
+/*
+ * Intro a pantalla completa: el nombre aparece letra por letra mientras carga la página
+ * y, al hacer scroll (rueda, gesto o teclado), la cortina sube y deja ver el sitio.
+ */
+const LINES = ["Ricardo", "Guerrero"]
+let n = 0
+---
+
+<div id="intro" class="intro fixed inset-0 z-[100] flex-col justify-between bg-black px-5 py-6 text-white md:px-10 md:py-8" role="dialog" aria-label="Bienvenida">
+  <div class="flex items-start justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+    <span class="intro-fade">Portafolio © {new Date().getFullYear()}</span>
+    <span class="intro-fade hidden sm:block">Full stack · 3D · Videojuegos</span>
+  </div>
+
+  <div>
+  <h2 class="intro-name font-display font-medium leading-[0.86] tracking-[-0.055em]" aria-label="Ricardo Guerrero">
+    {
+      LINES.map((line, l) => (
+        <span class={`block ${l === 1 ? "text-right muted-line" : ""}`} aria-hidden="true">
+          {[...line].map((ch) => (
+            <span class="intro-mask">
+              <span class="intro-char" style={`--c:${n++}`}>{ch}</span>
+            </span>
+          ))}
+        </span>
+      ))
+    }
+  </h2>
+  <p class="intro-role mt-4 text-right font-mono text-xs uppercase tracking-[0.35em] text-neutral-300 sm:text-sm md:text-base" style="--c:15">
+    Desarrollador de software
+  </p>
+  </div>
+
+  <div class="flex items-end justify-between gap-6">
+    <button id="intro-enter" type="button" class="intro-hint flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-300">
+      <span class="intro-mouse" aria-hidden="true"><span></span></span>
+      Desliza para entrar
+    </button>
+    <div class="flex flex-1 items-center gap-4">
+      <div class="h-px flex-1 bg-white/10"><div id="intro-bar" class="h-px origin-left scale-x-0 bg-white"></div></div>
+      <span id="intro-count" class="font-mono text-sm tabular-nums text-neutral-300">000</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  ;(() => {
+    const intro = document.getElementById("intro")
+    const root = document.documentElement
+    // Si llegan con un enlace a una sección (#contacto…) no mostramos la intro
+    if (!intro || location.hash.length > 1) {
+      intro?.remove()
+      return
+    }
+    root.classList.add("intro-active")
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual"
+    window.scrollTo(0, 0)
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const MIN = reduced ? 300 : 2200 // duración mínima del conteo
+    const bar = document.getElementById("intro-bar")
+    const count = document.getElementById("intro-count")
+    const start = performance.now()
+    let loaded = document.readyState === "complete"
+    let ready = false
+    let leaving = false
+    addEventListener("load", () => (loaded = true), { once: true })
+
+    const tick = (now) => {
+      const elapsed = now - start
+      // Avanza hasta 90 % por tiempo; el último tramo espera a que la página termine de cargar
+      let p = Math.min(elapsed / MIN, 1) * (loaded ? 1 : 0.9)
+      p = 1 - Math.pow(1 - p, 2.2)
+      bar.style.transform = `scaleX(${p})`
+      count.textContent = String(Math.round(p * 100)).padStart(3, "0")
+      if (p >= 0.999) {
+        ready = true
+        intro.classList.add("is-ready")
+        return
+      }
+      requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+    // Por si "load" tarda demasiado (red lenta), no dejamos a nadie esperando
+    setTimeout(() => (loaded = true), 6000)
+
+    const leave = () => {
+      if (leaving) return
+      if (!ready) {
+        // Si hacen scroll antes de terminar, se completa el conteo y sale enseguida
+        loaded = true
+        intro.classList.add("wants-leave")
+        const wait = setInterval(() => ready && (clearInterval(wait), leave()), 50)
+        return
+      }
+      leaving = true
+      intro.classList.add("is-leaving")
+      setTimeout(() => {
+        root.classList.remove("intro-active")
+        window.scrollTo({ top: 0, behavior: "instant" }) // la página arranca desde el hero
+      }, reduced ? 0 : 650)
+      setTimeout(() => {
+        intro.remove()
+        cleanup()
+      }, reduced ? 50 : 1500)
+    }
+
+    let touchY = 0
+    const onWheel = (e) => e.deltaY > 0 && leave()
+    const onTouchStart = (e) => (touchY = e.touches[0].clientY)
+    const onTouchMove = (e) => touchY - e.touches[0].clientY > 30 && leave()
+    const onKey = (e) => ["ArrowDown", "PageDown", " ", "Enter", "End"].includes(e.key) && (e.preventDefault(), leave())
+    addEventListener("wheel", onWheel, { passive: true })
+    addEventListener("touchstart", onTouchStart, { passive: true })
+    addEventListener("touchmove", onTouchMove, { passive: true })
+    addEventListener("keydown", onKey)
+    document.getElementById("intro-enter").addEventListener("click", leave)
+    // Si navegan con el menú o un enlace interno mientras está la intro, la cerramos
+    document.addEventListener("click", (e) => e.target.closest?.("a[href*='#']") && leave())
+
+    function cleanup() {
+      removeEventListener("wheel", onWheel)
+      removeEventListener("touchstart", onTouchStart)
+      removeEventListener("touchmove", onTouchMove)
+      removeEventListener("keydown", onKey)
+    }
+  })()
+</script>
+
+<style is:global>
+  .intro {
+    display: none;
+  }
+  .js .intro {
+    display: flex;
+  }
+  html.intro-active,
+  html.intro-active body {
+    overflow: hidden;
+  }
+  /* El hero espera a que se abra la cortina para hacer su entrada */
+  html.intro-active .hero-in {
+    animation-play-state: paused;
+  }
+
+  .intro-name {
+    font-size: 23vw;
+  }
+  @media (min-width: 640px) {
+    .intro-name {
+      font-size: clamp(4.2rem, 17.5vw, 17rem);
+    }
+  }
+  .intro-mask {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .intro-char {
+    display: inline-block;
+    transform: translateY(105%) rotate(6deg);
+    animation: intro-char 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.15s + var(--c) * 55ms);
+  }
+  @keyframes intro-char {
+    to {
+      transform: translateY(0) rotate(0);
+    }
+  }
+  /* Subtítulo: aparece justo después de que termina de escribirse el nombre */
+  .intro-role {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+    animation: intro-role 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+  }
+  @keyframes intro-role {
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  .intro.is-leaving .intro-role {
+    animation: intro-role-out 0.5s ease forwards;
+  }
+  @keyframes intro-role-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+  .intro-fade {
+    opacity: 0;
+    animation: intro-fade 0.8s ease 0.3s forwards;
+  }
+  @keyframes intro-fade {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .intro-hint {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+    pointer-events: none;
+  }
+  .intro.is-ready .intro-hint {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .intro-mouse {
+    position: relative;
+    width: 18px;
+    height: 28px;
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 10px;
+  }
+  .intro-mouse span {
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    width: 2px;
+    height: 6px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: #fff;
+    animation: intro-wheel 1.6s ease-in-out infinite;
+  }
+  @keyframes intro-wheel {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    80%,
+    100% {
+      transform: translateY(9px);
+      opacity: 0;
+    }
+  }
+
+  /* Salida: las letras suben y la cortina se recoge hacia arriba */
+  .intro.is-leaving .intro-char {
+    animation: intro-char-out 0.7s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    animation-delay: calc(var(--c) * 25ms);
+  }
+  @keyframes intro-char-out {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-110%);
+    }
+  }
+  .intro.is-leaving {
+    animation: intro-curtain 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.45s forwards;
+    pointer-events: none;
+  }
+  @keyframes intro-curtain {
+    to {
+      clip-path: inset(0 0 100% 0 round 0 0 40px 40px);
+    }
+  }
+  .intro.is-leaving .intro-fade,
+  .intro.is-leaving .intro-hint {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+</style>

@@ -1,4 +1,5 @@
 import { useState, type SyntheticEvent } from "react"
+import { Check, Send } from "lucide-react"
 
 /*
  * Envío del formulario con Web3Forms (https://web3forms.com): el sitio es estático y no tiene servidor
@@ -79,18 +80,20 @@ export default function ContactForm() {
   }
 
   const input =
-    "w-full rounded-xl border border-gray-300 bg-white/80 px-4 py-3 text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-yellow-400 focus:ring-4 focus:ring-yellow-400/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-gray-500"
+    "w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-white placeholder:text-neutral-600 outline-none transition focus:border-white/50 focus:ring-4 focus:ring-white/10"
 
   if (status === "sent") {
     return (
       <div className="flex flex-col items-center justify-center rounded-3xl border border-green-500/30 bg-green-500/10 p-10 text-center">
-        <div className="mb-4 grid size-16 place-items-center rounded-full bg-green-500 text-3xl text-white">✓</div>
-        <h3 className="mb-2 text-2xl font-bold text-gray-900 dark:text-white">¡Mensaje enviado!</h3>
-        <p className="mb-6 text-gray-600 dark:text-gray-300">Gracias por escribir. Te responderé lo antes posible.</p>
+        <div className="mb-4 grid size-16 place-items-center rounded-full bg-green-500 text-white">
+          <Check className="size-8" strokeWidth={2.5} aria-hidden="true" />
+        </div>
+        <h3 className="mb-2 text-2xl font-bold text-white">¡Mensaje enviado!</h3>
+        <p className="mb-6 text-neutral-400">Gracias por escribir. Te responderé lo antes posible.</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="rounded-xl border border-gray-300 px-5 py-2.5 font-semibold text-gray-800 transition hover:bg-gray-900/5 dark:border-white/15 dark:text-white dark:hover:bg-white/10"
+          className="rounded-xl border border-white/15 px-5 py-2.5 font-medium text-white transition hover:bg-white/10"
         >
           Enviar otro mensaje
         </button>
@@ -101,23 +104,23 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-5 rounded-3xl border border-gray-200 bg-white/70 p-6 backdrop-blur sm:p-8 dark:border-white/10 dark:bg-white/[0.03]"
+      className="space-y-5 rounded-3xl border border-white/10 bg-neutral-950 p-6 sm:p-8"
     >
       <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">Nombre</span>
+          <span className="mb-1.5 block text-sm font-medium text-neutral-300">Nombre</span>
           <input name="nombre" required minLength={2} placeholder="Tu nombre" className={input} />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">Email</span>
+          <span className="mb-1.5 block text-sm font-medium text-neutral-300">Email</span>
           <input name="email" type="email" required placeholder="tu@correo.com" className={input} />
         </label>
       </div>
 
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">¿Qué necesitas?</legend>
+        <legend className="mb-2 text-sm font-medium text-neutral-300">¿Qué necesitas?</legend>
         <div className="flex flex-wrap gap-2">
           {PROJECT_TYPES.map((t) => (
             <button
@@ -127,8 +130,8 @@ export default function ContactForm() {
               aria-pressed={type === t}
               className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                 type === t
-                  ? "bg-yellow-400 text-gray-900 shadow-[0_0_20px_rgba(250,204,21,0.35)]"
-                  : "border border-gray-300 text-gray-700 hover:border-gray-500 dark:border-white/10 dark:text-gray-300 dark:hover:border-white/30"
+                  ? "bg-white text-black"
+                  : "border border-white/10 text-neutral-300 hover:border-white/30"
               }`}
             >
               {t}
@@ -138,7 +141,7 @@ export default function ContactForm() {
       </fieldset>
 
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">Mensaje</span>
+        <span className="mb-1.5 block text-sm font-medium text-neutral-300">Mensaje</span>
         <textarea
           name="mensaje"
           required
@@ -150,7 +153,7 @@ export default function ContactForm() {
       </label>
 
       {status === "error" && (
-        <p role="alert" className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-300">
+        <p role="alert" className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-300">
           No se pudo enviar el mensaje desde la web.{" "}
           <a className="font-semibold underline" href={lastPayload ? mailtoLink(lastPayload) : `mailto:${CONTACT_EMAIL}`}>
             Envíalo desde tu correo
@@ -162,10 +165,17 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="group relative w-full overflow-hidden rounded-xl bg-yellow-400 px-6 py-3.5 font-semibold text-gray-900 transition hover:bg-yellow-300 hover:shadow-[0_0_30px_rgba(250,204,21,0.4)] disabled:opacity-70"
+        className="group relative w-full overflow-hidden rounded-full bg-white px-6 py-3.5 font-medium text-black transition hover:bg-neutral-200 disabled:opacity-70"
       >
         <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-        {status === "sending" ? "Enviando…" : "Enviar mensaje →"}
+        <span className="relative inline-flex items-center justify-center gap-2">
+          {status === "sending" ? (
+            <span className="size-4 animate-spin rounded-full border-2 border-black/30 border-t-black" aria-hidden="true" />
+          ) : (
+            <Send className="size-4" aria-hidden="true" />
+          )}
+          {status === "sending" ? "Enviando…" : "Enviar mensaje"}
+        </span>
       </button>
     </form>
   )

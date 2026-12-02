@@ -2,10 +2,8 @@
 const { class: className, id } = Astro.props
 ---
 
-<section
-  id={id}
-  data-section={id}
-  class={`section ${className ?? ""} scroll-m-24 w-full mx-auto container lg:max-w-4xl md:max-w-2xl`}
->
-  <slot />
+<section id={id} data-section={id} class={`relative scroll-mt-16 ${className ?? ""}`}>
+  <div class="mx-auto max-w-6xl px-5 py-24 md:px-10 md:py-32">
+    <slot />
+  </div>
 </section>

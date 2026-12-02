@@ -1,211 +1,121 @@
 ---
-import Badge from "@/components/Badge.astro"
-import LinkedInIcon from "@/components/icons/LinkedIn.astro"
-import MailIcon from "@/components/icons/Mail.astro"
-import GitHubIcon from "@/components/icons/GitHub.astro"
-import SocialPill from "@/components/SocialPill.astro"
-import Hero3D from "@/components/three/Hero3D.tsx"
+import { ChevronsRight } from "lucide-react"
+import Vortex from "@/components/three/Vortex.tsx"
+import ReactIcon from "@/components/icons/React.astro"
+import NextJS from "@/components/icons/NextJS.astro"
+import Tailwind from "@/components/icons/Tailwind.astro"
+import Python from "@/components/icons/Python.astro"
+import FastAPI from "@/components/icons/FastApi.astro"
+import Go from "@/components/icons/Go.astro"
+import Docker from "@/components/icons/Docker.astro"
+import Unity from "@/components/icons/Unity.astro"
+import Csharps from "@/components/icons/Csharps.astro"
+import Threed from "@/components/icons/Threed.astro"
 
-const ROLES = [
-  "Desarrollador Full Stack",
-  "Creador de videojuegos",
-  "Arquitecto de microservicios",
-  "Constructor de experiencias web",
-]
-
-const STATS = [
-  { value: "3+", label: "años construyendo software" },
-  { value: "1k+", label: "usuarios concurrentes en tiempo real" },
-  { value: "6+", label: "productos lanzados" },
+const STACK = [
+  { name: "React", icon: ReactIcon },
+  { name: "Next.js", icon: NextJS },
+  { name: "Tailwind", icon: Tailwind },
+  { name: "Three.js", icon: Threed },
+  { name: "Python", icon: Python },
+  { name: "FastAPI", icon: FastAPI },
+  { name: "Go", icon: Go },
+  { name: "Docker", icon: Docker },
+  { name: "Unity", icon: Unity },
+  { name: "C#", icon: Csharps },
 ]
 ---
 
-<div class="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
-  <div>
-    <div class="flex items-center gap-4 mb-6 hero-in" style="--i:0">
-      <a
-        href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/"
-        target="_blank"
-        rel="noopener"
-        class="transition md:hover:scale-105"
-      >
-        <Badge>Disponible para nuevos proyectos</Badge>
-      </a>
-    </div>
+<section class="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden">
+  <Vortex client:load />
 
-    <h1
-      class="text-5xl font-extrabold tracking-tight text-gray-900 sm:text-6xl lg:text-7xl dark:text-white hero-in"
-      style="--i:1"
+  <!-- Viñeta para que el texto se lea sobre el vórtice -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_46%_34%_at_50%_47%,rgba(0,0,0,0.78),transparent_78%)]"
+  >
+  </div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent"></div>
+
+  <div class="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-10 pt-16 text-center">
+    <a
+      href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/"
+      target="_blank"
+      rel="noopener"
+      class="hero-in mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-black/50 py-1 pl-1 pr-4 text-xs text-neutral-300 backdrop-blur transition hover:border-white/30"
+      style="--i:0"
     >
-      Hey, soy <span class="text-gradient">Ricardo</span>
-      <span class="inline-block origin-[70%_70%] animate-[wave_2.5s_ease-in-out_infinite]">👋</span>
+      <img src="/ricardo-profile.jpeg" alt="" width="28" height="28" class="size-7 rounded-full object-cover object-top" />
+      <span class="relative flex size-1.5">
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex size-1.5 rounded-full bg-emerald-400"></span>
+      </span>
+      Disponible para nuevos proyectos
+    </a>
+
+    <h1 class="max-w-5xl font-display text-[2.6rem] font-medium leading-[1.02] sm:text-6xl lg:text-[5.2rem]">
+      <span class="hero-in block" style="--i:1">Construyo productos web,</span>
+      <span class="hero-in block bg-gradient-to-b from-neutral-200 to-neutral-500 bg-clip-text pb-2 text-transparent" style="--i:2">
+        3D y videojuegos.
+      </span>
     </h1>
 
-    <p
-      class="mt-5 h-9 font-mono text-xl text-violet-600 sm:text-2xl dark:text-violet-300 hero-in"
-      style="--i:2"
-    >
-      <span id="typed" data-roles={JSON.stringify(ROLES)}>{ROLES[0]}</span><span
-        class="ml-0.5 inline-block w-[3px] h-6 align-middle bg-current animate-blink"></span>
+    <p class="hero-in mt-6 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg" style="--i:3">
+      Soy Ricardo Guerrero, desarrollador full stack. Plataformas en tiempo real, sistemas IoT con microservicios y
+      experiencias interactivas que la gente disfruta usar.
     </p>
 
-    <p
-      class="mt-6 text-lg leading-relaxed text-gray-700 dark:text-gray-300 [&>strong]:font-semibold [&>strong]:text-amber-600 dark:[&>strong]:text-yellow-200 hero-in"
-      style="--i:3"
-    >
-      Ingeniero de Sistemas de la <strong>Universidad Pedagógica y Tecnológica de Colombia</strong>. Construyo
-      plataformas web en tiempo real, sistemas IoT con microservicios y <strong>videojuegos</strong> que la gente
-      disfruta usar.
-    </p>
-
-    <div class="flex flex-wrap gap-3 mt-8 hero-in" style="--i:4">
-      <a
-        href="#contacto"
-        class="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-yellow-400 px-6 py-3 font-semibold text-gray-900 transition hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(250,204,21,0.45)]"
-      >
-        <span
-          class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-        ></span>
+    <div class="hero-in mt-9 flex flex-wrap items-center justify-center gap-3" style="--i:4">
+      <a href="#contacto" class="pill-outline group inline-flex items-center gap-2 px-6 py-3 text-sm font-medium uppercase tracking-wider">
         Trabajemos juntos
-        <span class="transition-transform group-hover:translate-x-1">→</span>
+        <ChevronsRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
       </a>
       <a
         href="#proyectos"
-        class="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 font-semibold text-gray-800 transition hover:border-gray-900 dark:border-white/15 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
+        class="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-medium uppercase tracking-wider text-black transition hover:bg-neutral-200"
       >
         Ver proyectos
       </a>
     </div>
-
-    <nav class="flex flex-wrap gap-3 mt-6 hero-in" style="--i:5">
-      <SocialPill href="mailto:oscarguerr0205@gmail.com">
-        <MailIcon class="size-4" />
-        Email
-      </SocialPill>
-      <SocialPill href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/">
-        <LinkedInIcon class="size-4" />
-        LinkedIn
-      </SocialPill>
-      <SocialPill href="https://github.com/Richardguerr">
-        <GitHubIcon class="size-4" />
-        GitHub
-      </SocialPill>
-    </nav>
   </div>
 
-  <div class="relative mx-auto hero-in" style="--i:2">
-    <Hero3D client:idle />
-    <div
-      class="absolute -inset-6 rounded-full bg-gradient-to-tr from-yellow-400/40 via-violet-500/40 to-sky-400/30 blur-3xl animate-pulse"
-    >
-    </div>
-    <div class="relative z-10 animate-float">
-      <div
-        class="relative rounded-[2rem] p-[3px] bg-[conic-gradient(from_0deg,#facc15,#8b5cf6,#38bdf8,#facc15)]"
-      >
-        <div class="rounded-[1.85rem] bg-gray-50 p-1.5 dark:bg-[#05060f]">
-          <img
-            src="/ricardo-profile.jpeg"
-            alt="Ricardo Guerrero"
-            width="320"
-            height="320"
-            class="object-cover object-top size-60 sm:size-72 rounded-[1.6rem]"
-          />
-        </div>
-      </div>
-      <div
-        class="absolute -bottom-5 -left-6 rounded-2xl border border-white/10 bg-white/80 px-4 py-2 text-sm font-medium shadow-xl backdrop-blur dark:bg-gray-900/80"
-      >
-        🎮 Unity · C#
-      </div>
-      <div
-        class="absolute -right-6 top-6 rounded-2xl border border-white/10 bg-white/80 px-4 py-2 text-sm font-medium shadow-xl backdrop-blur dark:bg-gray-900/80"
-      >
-        ⚡ React · FastAPI · Go
-      </div>
-    </div>
-  </div>
-</div>
-
-<dl class="grid grid-cols-1 gap-4 mt-16 sm:grid-cols-3">
-  {
-    STATS.map((stat, i) => (
-      <div
-        data-reveal
-        style={`--delay:${i * 120}ms`}
-        class="spotlight rounded-2xl border border-gray-200 bg-white/60 p-5 backdrop-blur dark:border-white/10 dark:bg-white/[0.03]"
-      >
-        <dt class="text-sm text-gray-600 dark:text-gray-400">{stat.label}</dt>
-        <dd class="mt-1 text-3xl font-bold text-gray-900 dark:text-white">{stat.value}</dd>
-      </div>
-    ))
-  }
-</dl>
-
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const el = document.getElementById("typed")
-    if (!el || el.dataset.running) return
-    el.dataset.running = "1"
-    const roles: string[] = JSON.parse(el.dataset.roles ?? "[]")
-    let role = 0
-    let chars = roles[0].length
-    let deleting = true
-
-    const tick = () => {
-      const current = roles[role]
-      chars += deleting ? -1 : 1
-      el.textContent = current.slice(0, chars)
-      let delay = deleting ? 35 : 70
-      if (!deleting && chars === current.length) {
-        deleting = true
-        delay = 2200
-      } else if (deleting && chars === 0) {
-        deleting = false
-        role = (role + 1) % roles.length
-        delay = 300
+  <!-- Cinta de tecnologías -->
+  <div
+    class="hero-in relative z-10 overflow-hidden border-t border-white/10 py-6 [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]"
+    style="--i:5"
+    aria-label="Tecnologías que uso"
+  >
+    <ul class="flex w-max animate-marquee gap-14 pr-14">
+      {
+        [...STACK, ...STACK].map((tech, i) => (
+          <li
+            aria-hidden={i >= STACK.length ? "true" : undefined}
+            class="flex items-center gap-2.5 font-display text-lg font-medium text-neutral-500 grayscale transition hover:text-white"
+          >
+            <tech.icon class="size-5" />
+            {tech.name}
+          </li>
+        ))
       }
-      setTimeout(tick, delay)
-    }
-    setTimeout(tick, 2500)
-  })
-</script>
+    </ul>
+  </div>
+</section>
 
 <style>
   .hero-in {
-    animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--i) * 110ms);
+    animation: hero-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.25s + var(--i) * 120ms);
   }
   @keyframes hero-in {
     from {
       opacity: 0;
-      transform: translateY(30px);
-      filter: blur(8px);
+      transform: translateY(24px);
+      filter: blur(10px);
     }
     to {
       opacity: 1;
       transform: none;
       filter: none;
-    }
-  }
-  @keyframes wave {
-    0%,
-    60%,
-    100% {
-      transform: rotate(0deg);
-    }
-    10%,
-    30% {
-      transform: rotate(14deg);
-    }
-    20% {
-      transform: rotate(-8deg);
-    }
-    40% {
-      transform: rotate(-4deg);
-    }
-    50% {
-      transform: rotate(10deg);
     }
   }
 </style>

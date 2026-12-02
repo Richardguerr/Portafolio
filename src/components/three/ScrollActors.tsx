@@ -16,7 +16,7 @@ import { StudioEnvironment, useMounted } from "./shared"
  */
 
 type ActorKind = "fox" | "coins" | "ship" | "robot" | "gamepad" | "gems"
-const SEQUENCE: ActorKind[] = ["fox", "coins", "ship", "robot", "gamepad", "gems"]
+const SEQUENCE: ActorKind[] = ["coins", "ship", "fox", "gamepad", "robot", "gems"]
 const TARGET_PX = 110 // alto aproximado de cada actor en pantalla
 
 /** Posiciones (en px del documento) de los huecos entre secciones. */
@@ -24,7 +24,7 @@ function useBoundaries() {
   const [boundaries, setBoundaries] = useState<number[]>([])
   useEffect(() => {
     const measure = () => {
-      const sections = [...document.querySelectorAll<HTMLElement>("main section")]
+      const sections = [...document.querySelectorAll<HTMLElement>("main > section")]
       const ys: number[] = []
       for (let i = 0; i < sections.length - 1; i++) {
         const a = sections[i].getBoundingClientRect()
@@ -336,7 +336,7 @@ export default function ScrollActors() {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   }, [])
 
-  if (!mounted || reduced || boundaries.length === 0) return null
+  if (!mounted || reduced || boundaries.length < 2) return null
 
   return (
     <div className="pointer-events-none fixed inset-0 z-30" aria-hidden="true">
@@ -350,7 +350,8 @@ export default function ScrollActors() {
         <directionalLight position={[4, 6, 8]} intensity={2.2} />
         <StudioEnvironment />
         <Suspense fallback={null}>
-          {boundaries.map((y, i) => (
+          {/* El primer cruce (bajo el vórtice y la cinta de tecnologías) se omite para no tapar el hero */}
+          {boundaries.slice(1).map((y, i) => (
             <Actor key={i} kind={SEQUENCE[i % SEQUENCE.length]} boundary={y} direction={i % 2 === 0 ? 1 : -1} />
           ))}
         </Suspense>

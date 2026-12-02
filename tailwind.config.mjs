@@ -4,10 +4,13 @@ export default {
 	darkMode: 'class',
 	theme: {
 		extend: {
+			fontFamily: {
+				display: ['"Space Grotesk Variable"', '"Onest Variable"', 'system-ui', 'sans-serif'],
+			},
 			keyframes: {
 				marquee: {
 					from: { transform: 'translateX(0)' },
-					to: { transform: 'translateX(calc(-50% - 0.75rem))' },
+					to: { transform: 'translateX(-50%)' },
 				},
 				float: {
 					'0%, 100%': { transform: 'translateY(0)' },

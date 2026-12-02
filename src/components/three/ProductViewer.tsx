@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber"
 import { Bounds, Center, ContactShadows, OrbitControls, useGLTF } from "@react-three/drei"
 import type { Material, Mesh, Object3D } from "three"
 import type { GLTF } from "three-stdlib"
+import { MousePointer2, Pause, Play } from "lucide-react"
 import { LoaderOverlay, Placeholder, StudioEnvironment, useInView, useMounted } from "./shared"
 
 /*
@@ -122,7 +123,7 @@ export default function ProductViewer() {
     <div className="grid gap-5 lg:grid-cols-[1fr_17rem]">
       <div
         ref={ref}
-        className="relative h-[24rem] overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.25),rgba(5,6,15,0.95)_70%)] sm:h-[30rem]"
+        className="relative h-[24rem] overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.09),#050505_70%)] sm:h-[30rem]"
       >
         {mounted ? (
           <Canvas
@@ -158,15 +159,16 @@ export default function ProductViewer() {
         )}
         <LoaderOverlay />
 
-        <div className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/40 px-3 py-1 text-xs font-medium text-white/80 backdrop-blur">
-          🖱️ Arrastra para girar · rueda / pellizca para hacer zoom
+        <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1 text-xs font-medium text-white/80 backdrop-blur">
+          <MousePointer2 className="size-3.5" aria-hidden="true" /> Arrastra para girar · rueda o pellizca para hacer zoom
         </div>
         <button
           type="button"
           onClick={() => setAutoRotate((v) => !v)}
-          className="absolute bottom-4 right-4 rounded-full bg-black/50 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur transition hover:bg-black/70"
+          className="absolute bottom-4 right-4 flex min-h-9 items-center gap-1.5 rounded-full bg-black/60 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur transition hover:bg-black/70"
         >
-          {autoRotate ? "⏸ Pausar giro" : "▶ Girar solo"}
+          {autoRotate ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
+          {autoRotate ? "Pausar giro" : "Girar solo"}
         </button>
       </div>
 
@@ -180,22 +182,22 @@ export default function ProductViewer() {
                 aria-pressed={i === active}
                 className={`w-full rounded-2xl border p-3 text-left transition ${
                   i === active
-                    ? "border-yellow-400/60 bg-yellow-400/10"
-                    : "border-gray-200 bg-white/60 hover:border-gray-400 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/30"
+                    ? "border-white/60 bg-white/[0.06]"
+                    : "border-white/10 bg-neutral-950 hover:border-white/30"
                 }`}
               >
-                <span className="block text-[11px] uppercase tracking-wider text-gray-500 dark:text-gray-400">{p.category}</span>
-                <span className="block font-semibold text-gray-900 dark:text-white">{p.name}</span>
+                <span className="block text-[11px] uppercase tracking-wider text-neutral-500">{p.category}</span>
+                <span className="block font-semibold text-white">{p.name}</span>
               </button>
             </li>
           ))}
         </ul>
 
-        <div className="rounded-2xl border border-gray-200 bg-white/60 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-          <p className="text-sm text-gray-600 dark:text-gray-300">{product.description}</p>
+        <div className="rounded-2xl border border-white/10 bg-neutral-950 p-4">
+          <p className="text-sm text-neutral-400">{product.description}</p>
           {product.variants && (
             <div className="mt-3">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Acabado</p>
+              <p className="mb-2 eyebrow !text-[11px]">Acabado</p>
               <div className="flex flex-wrap gap-2">
                 {product.variants.map((v, i) => (
                   <button
@@ -205,8 +207,8 @@ export default function ProductViewer() {
                     aria-pressed={i === variant}
                     className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                       i === variant
-                        ? "border-yellow-400 text-gray-900 dark:text-white"
-                        : "border-gray-300 text-gray-600 hover:border-gray-500 dark:border-white/15 dark:text-gray-300"
+                        ? "border-white text-white"
+                        : "border-white/15 text-neutral-400 hover:border-white/40"
                     }`}
                   >
                     <span className="size-3 rounded-full ring-1 ring-black/20" style={{ background: v.color }} />

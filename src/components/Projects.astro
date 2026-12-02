@@ -1,8 +1,8 @@
 ---
+import { ArrowUpRight } from "lucide-react"
 import GitHub from "./icons/GitHub.astro"
 import NextJS from "./icons/NextJS.astro"
 import Tailwind from "./icons/Tailwind.astro"
-import Link from "./icons/Link.astro"
 import Python from "./icons/Python.astro"
 import FastAPI from "./icons/FastApi.astro"
 import Go from "./icons/Go.astro"
@@ -12,170 +12,129 @@ import Docker from "./icons/Docker.astro"
 import Microservices from "./icons/Microservices.astro"
 
 const TAGS = {
-  NEXT: { name: "Next.js", class: "bg-black text-white ring-white/20", icon: NextJS },
-  TAILWIND: { name: "Tailwind CSS", class: "bg-[#0f766e] text-white", icon: Tailwind },
-  PYTHON: { name: "Python", class: "bg-[#3776AB] text-white", icon: Python },
-  FASTAPI: { name: "FastAPI", class: "bg-[#009485] text-white", icon: FastAPI },
-  GO: { name: "Go", class: "bg-[#00ADD8] text-white", icon: Go },
-  REACT: { name: "React", class: "bg-[#61DAFB] text-black", icon: ReactIcon },
-  IOT: { name: "IoT", class: "bg-[#FF6B35] text-white", icon: IoT },
-  MICROSERVICES: { name: "Microservicios", class: "bg-[#8B5CF6] text-white", icon: Microservices },
-  DOCKER: { name: "Docker", class: "bg-[#2496ED] text-white", icon: Docker },
+  NEXT: { name: "Next.js", icon: NextJS },
+  TAILWIND: { name: "Tailwind", icon: Tailwind },
+  PYTHON: { name: "Python", icon: Python },
+  FASTAPI: { name: "FastAPI", icon: FastAPI },
+  GO: { name: "Go", icon: Go },
+  REACT: { name: "React", icon: ReactIcon },
+  IOT: { name: "IoT", icon: IoT },
+  MICROSERVICES: { name: "Microservicios", icon: Microservices },
+  DOCKER: { name: "Docker", icon: Docker },
 }
 
 const PROJECTS = [
   {
-    title: "Eleva — Catálogo web para negocios",
-    badge: "Nuevo",
+    title: "Eleva",
+    kicker: "Nuevo · Catálogo web para negocios",
     description:
-      "“Tu negocio, un piso más arriba.” Plataforma de páginas web y sistemas listos para gimnasios, restaurantes, cafeterías, equipos de ventas y puntos de venta. El cliente elige un diseño del catálogo, se adapta a su marca y se publica en días, no en meses.\n\n" +
-      "Incluye demos funcionales: punto de venta para cafetería, sitio de restaurante con reservas y web de gimnasio con horarios y planes.",
+      "“Tu negocio, un piso más arriba.” Páginas web y sistemas listos para gimnasios, restaurantes, cafeterías y puntos de venta: el cliente elige un diseño, se adapta a su marca y se publica en días. Incluye demos funcionales de POS, reservas y horarios.",
     link: "https://eleva-hub-pearl.vercel.app/",
     image: "/projects/eleva.png",
     tags: [TAGS.REACT, TAGS.TAILWIND],
+    wide: true,
   },
   {
-    title: "Melollevo — Subastas en tiempo real",
-    badge: "En producción",
+    title: "Melollevo",
+    kicker: "En producción · Subastas en tiempo real",
     description:
-      "Plataforma de subastas en tiempo real con más de 1.000 usuarios concurrentes. Pujas vía WebSockets, pasarela de pagos, firma digital y módulos administrativos y de clientes.",
+      "Subastas con más de 1.000 usuarios concurrentes: pujas por WebSockets, pagos, firma digital y módulos de administración.",
     link: "https://www.melollevo.com.co/subastas/inicio",
     image: "/projects/melollevo.png",
-    tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.REACT, TAGS.PYTHON, TAGS.FASTAPI, TAGS.DOCKER],
+    tags: [TAGS.NEXT, TAGS.REACT, TAGS.FASTAPI, TAGS.DOCKER],
   },
   {
-    title: "IoT Mine System — Minería subterránea",
-    badge: "IoT",
+    title: "IoT Mine System",
+    kicker: "IoT · Minería subterránea",
     description:
-      "Sistema de monitoreo en tiempo real para labores mineras subterráneas basado en microservicios. Recopila, procesa y visualiza datos críticos de seguridad y operación desde dispositivos IoT.",
+      "Monitoreo en tiempo real de labores mineras con microservicios: recopila y visualiza datos críticos de seguridad desde dispositivos IoT.",
     link: "https://iot-system-uptc.duckdns.org/login",
     github: "https://github.com/wFercho/base_microservices_proyecto_grado",
     image: "/projects/iotminesystem2.png",
-    tags: [TAGS.PYTHON, TAGS.FASTAPI, TAGS.GO, TAGS.REACT, TAGS.TAILWIND, TAGS.IOT, TAGS.MICROSERVICES],
+    tags: [TAGS.GO, TAGS.FASTAPI, TAGS.REACT, TAGS.IOT, TAGS.MICROSERVICES],
   },
   {
-    title: "Car Hub — Galería de carros",
-    badge: "Frontend",
-    description:
-      "Galería de carros que consume imágenes y datos desde APIs externas, con filtros y búsqueda. Construida desde cero con Next.js, React y Tailwind CSS.",
+    title: "Car Hub",
+    kicker: "Frontend · Galería de carros",
+    description: "Galería que consume imágenes y datos de APIs externas, con filtros y búsqueda. Next.js, React y Tailwind.",
     link: "https://car-hub-tan-xi.vercel.app/",
     github: "https://github.com/Richardguerr/Car_Hub",
     image: "/projects/carhub.png",
-    tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.REACT],
+    tags: [TAGS.NEXT, TAGS.REACT, TAGS.TAILWIND],
+    wide: true,
   },
 ]
 ---
 
-<div class="flex flex-col gap-y-24">
+<div class="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2">
   {
-    PROJECTS.map(({ image, title, description, tags, link, github, badge }, index) => (
+    PROJECTS.map((p, i) => (
       <article
-        class={`group flex flex-col gap-8 md:items-center ${index % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}
+        data-reveal
+        style={`--delay:${(i % 2) * 120}ms`}
+        class={`spotlight group flex flex-col bg-black p-6 sm:p-9 ${p.wide ? "md:col-span-2 md:grid md:grid-cols-[1.35fr_1fr] md:items-center md:gap-10" : ""}`}
       >
-        <div class="w-full md:w-[55%]" data-reveal={index % 2 ? "right" : "left"}>
-          <a
-            href={link ?? github}
-            target="_blank"
-            rel="noopener"
-            class="tilt relative block overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-black/10 transition-[box-shadow,border-color] duration-500 dark:border-white/10 dark:bg-gray-900 dark:shadow-black/50 group-hover:border-yellow-400/40 group-hover:shadow-[0_20px_80px_-20px_rgba(250,204,21,0.35)]"
-          >
-            <div class="flex items-center gap-1.5 border-b border-gray-200 bg-gray-100/80 px-4 py-2.5 dark:border-white/10 dark:bg-white/5">
-              <span class="size-2.5 rounded-full bg-red-400/80" />
-              <span class="size-2.5 rounded-full bg-yellow-400/80" />
-              <span class="size-2.5 rounded-full bg-green-400/80" />
-              <span class="ml-3 truncate text-xs text-gray-500 dark:text-gray-400">
-                {(link ?? github ?? "").replace(/^https?:\/\//, "")}
-              </span>
-            </div>
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img
-                alt={title}
-                class="size-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-105"
-                loading="lazy"
-                src={image}
-                width="800"
-                height="500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            </div>
-          </a>
-        </div>
-
-        <div class="w-full md:w-[45%]" data-reveal style="--delay:150ms">
-          <span class="mb-3 inline-block rounded-full border border-yellow-400/40 bg-yellow-400/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-yellow-300">
-            {badge}
-          </span>
-          <h3 class="mb-4 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-white">{title}</h3>
-
-          <div class="mb-5 space-y-3 leading-relaxed text-gray-700 dark:text-gray-300">
-            {description.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+        <a
+          href={p.link ?? p.github}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Abrir ${p.title}`}
+          class="relative block overflow-hidden rounded-2xl border border-white/10 bg-neutral-950"
+        >
+          <div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
+            <span class="size-2 rounded-full bg-white/20" />
+            <span class="size-2 rounded-full bg-white/20" />
+            <span class="size-2 rounded-full bg-white/20" />
+            <span class="ml-3 truncate font-mono text-[11px] text-neutral-500">{(p.link ?? p.github ?? "").replace(/^https?:\/\//, "")}</span>
           </div>
+          <div class="aspect-[16/10] overflow-hidden">
+            <img
+              src={p.image}
+              alt={`Captura de ${p.title}`}
+              loading="lazy"
+              width="800"
+              height="500"
+              class="size-full object-cover object-top opacity-90 transition duration-[1.2s] ease-out group-hover:scale-[1.04] group-hover:opacity-100"
+            />
+          </div>
+        </a>
 
-          <ul class="mb-6 flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <li>
-                <span class={`flex items-center gap-x-1.5 rounded-full px-3 py-1.5 text-xs font-medium ring-1 ring-transparent transition hover:-translate-y-0.5 ${tag.class}`}>
-                  <tag.icon class="size-3.5" />
-                  {tag.name}
-                </span>
+        <div class={p.wide ? "mt-8 md:mt-0" : "mt-8"}>
+          <p class="eyebrow">{p.kicker}</p>
+          <h3 class="mt-3 font-display text-3xl font-medium">{p.title}</h3>
+          <p class="mt-3 leading-relaxed text-neutral-400">{p.description}</p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {p.tags.map((tag) => (
+              <li class="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1 font-mono text-[11px] text-neutral-300">
+                <tag.icon class="size-3.5 opacity-80 grayscale" />
+                {tag.name}
               </li>
             ))}
           </ul>
-
-          <footer class="flex flex-wrap gap-3">
-            {link && (
+          <div class="mt-7 flex flex-wrap gap-3">
+            {p.link && (
               <a
-                href={link}
+                href={p.link}
                 target="_blank"
                 rel="noopener"
-                class="group/btn inline-flex items-center gap-2 rounded-xl bg-yellow-400 px-5 py-2.5 font-semibold text-gray-900 transition hover:scale-105 hover:bg-yellow-300"
+                class="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-medium uppercase tracking-wider text-black transition hover:bg-neutral-200"
               >
-                <Link class="size-4" />
-                Ver demo
+                Ver demo <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             )}
-            {github && (
+            {p.github && (
               <a
-                href={github}
+                href={p.github}
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-2 rounded-xl border border-gray-300 px-5 py-2.5 font-semibold text-gray-800 transition hover:scale-105 hover:border-gray-900 dark:border-white/15 dark:text-white dark:hover:border-white/40"
+                class="pill-outline inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-medium uppercase tracking-wider"
               >
-                <GitHub class="size-4" />
-                Código
+                <GitHub class="size-3.5" /> Código
               </a>
             )}
-          </footer>
+          </div>
         </div>
       </article>
     ))
   }
 </div>
-
-<script>
-  // Inclinación 3D sutil de las capturas al mover el cursor
-  document.addEventListener("astro:page-load", () => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    document.querySelectorAll<HTMLElement>(".tilt").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect()
-        const x = (e.clientX - r.left) / r.width - 0.5
-        const y = (e.clientY - r.top) / r.height - 0.5
-        card.style.transform = `perspective(1000px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg)`
-      })
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = ""
-      })
-    })
-  })
-</script>
-
-<style>
-  .tilt {
-    transition:
-      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.5s,
-      border-color 0.5s;
-    will-change: transform;
-  }
-</style>

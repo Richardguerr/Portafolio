@@ -2,13 +2,12 @@
 import Layout from "@/layouts/Layout.astro"
 
 import AboutMe from "@/components/AboutMe.astro"
-import Briefcase from "@/components/icons/Briefcase.astro"
-import CodeIcon from "@/components/icons/Code.astro"
+import ChessGame from "@/components/ChessGame.tsx"
 import Contact from "@/components/Contact.astro"
+import Divider from "@/components/Divider.astro"
 import Experience from "@/components/Experience.astro"
 import GameDev from "@/components/GameDev.astro"
 import Hero from "@/components/Hero.astro"
-import ProfileCheck from "@/components/icons/ProfileCheck.astro"
 import Projects from "@/components/Projects.astro"
 import ScrollActors from "@/components/three/ScrollActors.tsx"
 import SectionContainer from "@/components/SectionContainer.astro"
@@ -19,82 +18,94 @@ import TitleSection from "@/components/TitleSection.astro"
 ---
 
 <Layout
+  intro
   title="Ricardo Guerrero — Desarrollador Full Stack y de Videojuegos"
   description="Portafolio de Ricardo Guerrero: desarrollo web, sistemas en tiempo real, IoT y videojuegos. ¡Contáctame!"
 >
-  <main class="px-4 overflow-x-clip">
-    <SectionContainer class="pt-32 pb-16 md:pt-44 md:pb-24">
-      <Hero />
+  <main id="contenido" class="overflow-x-clip">
+    <Hero />
+    <Divider />
+
+    <SectionContainer id="experiencia">
+      <TitleSection eyebrow="Trayectoria" muted="donde he construido." subtitle="Sistemas en producción para subastas, finanzas e IoT.">
+        Experiencia
+      </TitleSection>
+      <Experience />
     </SectionContainer>
+    <Divider />
 
-    <div class="space-y-32">
-      <SectionContainer id="experiencia">
-        <TitleSection eyebrow="Trayectoria">
-          <Briefcase class="size-8" />
-          Experiencia laboral
-        </TitleSection>
-        <Experience />
-      </SectionContainer>
+    <SectionContainer id="proyectos">
+      <TitleSection eyebrow="Portafolio" muted="en producción." subtitle="Productos reales, usados por personas reales.">
+        Proyectos
+      </TitleSection>
+      <Projects />
+    </SectionContainer>
+    <Divider />
 
-      <SectionContainer id="proyectos">
-        <TitleSection eyebrow="Portafolio" subtitle="Productos reales, en producción y usados por personas reales.">
-          <CodeIcon class="size-7" />
-          Proyectos
-        </TitleSection>
-        <Projects />
-      </SectionContainer>
+    <SectionContainer id="showroom">
+      <TitleSection
+        eyebrow="Experiencias 3D"
+        muted="desde cualquier ángulo."
+        subtitle="Modelos interactivos que tus clientes pueden girar, acercar y personalizar antes de comprar."
+      >
+        Productos que se exploran
+      </TitleSection>
+      <Showroom3D />
+    </SectionContainer>
+    <Divider />
 
-      <SectionContainer id="showroom">
-        <TitleSection
-          eyebrow="Experiencias 3D"
-          subtitle="Modelos interactivos que tus clientes pueden girar, acercar y personalizar antes de comprar. Ideal para catálogos como Eleva o tiendas online."
-        >
-          🧊 Showroom 3D
-        </TitleSection>
-        <Showroom3D />
-      </SectionContainer>
+    <SectionContainer id="servicios">
+      <TitleSection eyebrow="Servicios" muted="de la idea al lanzamiento." subtitle="Diseño, desarrollo y despliegue, con piezas que funcionan en tiempo real.">
+        ¿En qué te ayudo?
+      </TitleSection>
+      <Services />
+    </SectionContainer>
+    <Divider />
 
-      <SectionContainer id="servicios">
-        <TitleSection eyebrow="Servicios" subtitle="De la idea al lanzamiento: diseño, desarrollo y despliegue.">
-          ✨ ¿En qué te puedo ayudar?
-        </TitleSection>
-        <Services />
-      </SectionContainer>
+    <SectionContainer id="videojuegos">
+      <TitleSection
+        eyebrow="Game dev"
+        muted="también hago juegos."
+        subtitle="Mundos 3D, mecánicas y lógica de juego con Unity y C#."
+      >
+        Además de la web,
+      </TitleSection>
+      <GameDev />
+    </SectionContainer>
+    <Divider />
 
-      <SectionContainer id="videojuegos">
-        <TitleSection
-          eyebrow="Game dev"
-          subtitle="Además de la web, creo videojuegos: mundos 3D, mecánicas y lógica de juego con Unity y C#."
-        >
-          🎮 Desarrollo de videojuegos
-        </TitleSection>
-        <GameDev />
-      </SectionContainer>
+    <SectionContainer id="ajedrez">
+      <TitleSection
+        eyebrow="Zona de juego"
+        muted="contra mi IA."
+        subtitle="Juegas con blancas contra un motor que programé (minimax con poda alfa-beta). Haz clic en una pieza y luego en la casilla destino."
+      >
+        Una partida de ajedrez,
+      </TitleSection>
+      <div data-reveal>
+        <ChessGame client:visible />
+      </div>
+    </SectionContainer>
+    <Divider />
 
-      <SectionContainer id="resenas" class="!max-w-none">
-        <div class="container mx-auto md:max-w-2xl lg:max-w-4xl">
-          <TitleSection eyebrow="Reseñas" subtitle="Lo que dicen quienes han trabajado conmigo.">
-            💬 Clientes felices
-          </TitleSection>
-        </div>
-        <Testimonials />
-      </SectionContainer>
+    <SectionContainer id="resenas">
+      <TitleSection eyebrow="Reseñas" muted="trabajando juntos." subtitle="Lo que dicen quienes han trabajado conmigo.">
+        Clientes
+      </TitleSection>
+      <Testimonials />
+    </SectionContainer>
+    <Divider />
 
-      <SectionContainer id="sobre-mi">
-        <TitleSection eyebrow="Quién soy">
-          <ProfileCheck class="size-8" />
-          Sobre mí
-        </TitleSection>
-        <AboutMe />
-      </SectionContainer>
+    <SectionContainer id="sobre-mi">
+      <TitleSection eyebrow="Quién soy" muted="detrás del código.">Sobre mí,</TitleSection>
+      <AboutMe />
+    </SectionContainer>
+    <Divider />
 
-      <SectionContainer id="contacto">
-        <TitleSection eyebrow="Contacto">
-          📬 Hablemos de tu proyecto
-        </TitleSection>
-        <Contact />
-      </SectionContainer>
-    </div>
+    <SectionContainer id="contacto">
+      <TitleSection eyebrow="Contacto" muted="hagámoslo realidad.">¿Tienes un proyecto?</TitleSection>
+      <Contact />
+    </SectionContainer>
   </main>
   <!-- Personajes y objetos 3D de videojuego que cruzan la pantalla entre secciones -->
   <ScrollActors client:idle />

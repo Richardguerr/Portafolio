@@ -1,31 +1,38 @@
 ---
+import { ArrowUp } from "lucide-react"
 const currentYear = new Date().getFullYear()
+const LINKS = [
+  { title: "Proyectos", url: "/#proyectos" },
+  { title: "Servicios", url: "/#servicios" },
+  { title: "Videojuegos", url: "/#videojuegos" },
+  { title: "Ajedrez", url: "/#ajedrez" },
+  { title: "Contacto", url: "/#contacto" },
+]
 ---
 
-<footer class="relative mt-32 border-t border-gray-200 dark:border-white/10">
-  <div
-    class="container flex flex-col items-center justify-between gap-4 px-4 py-10 mx-auto text-sm md:flex-row lg:max-w-4xl md:max-w-2xl"
-  >
-    <span class="text-gray-600 dark:text-gray-400">
+<footer class="relative overflow-hidden border-t border-white/10">
+  <div class="flex flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-10">
+    <span class="text-sm text-neutral-500">
       © {currentYear}
-      <a
-        href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/"
-        class="font-medium text-gray-900 hover:text-amber-600 dark:text-white dark:hover:text-yellow-300"
-        >Ricardo Guerrero</a
-      >. Hecho con Astro, React y mucho ☕
+      <a href="https://www.linkedin.com/in/oscar-ricardo-guerrero-serna-08a46a293/" class="text-white hover:underline">Ricardo Guerrero</a>.
+      Hecho con Astro, React y Three.js.
     </span>
-    <ul class="flex flex-wrap items-center gap-5 font-medium text-gray-700 dark:text-gray-300">
-      <li><a href="/#proyectos" class="transition hover:text-amber-600 dark:hover:text-yellow-300">Proyectos</a></li>
-      <li><a href="/#ajedrez" class="transition hover:text-amber-600 dark:hover:text-yellow-300">Jugar ajedrez</a></li>
-      <li><a href="/#contacto" class="transition hover:text-amber-600 dark:hover:text-yellow-300">Contacto</a></li>
-      <li>
-        <a
-          href="#"
-          aria-label="Volver arriba"
-          class="grid transition border border-gray-300 rounded-full size-9 place-items-center hover:-translate-y-1 hover:border-yellow-400 dark:border-white/15"
-          >↑</a
-        >
-      </li>
-    </ul>
+    <nav aria-label="Pie de página">
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-neutral-400">
+        {LINKS.map((l) => <li><a href={l.url} class="transition hover:text-white">{l.title}</a></li>)}
+        <li>
+          <a href="#" aria-label="Volver arriba" class="grid size-10 place-items-center rounded-full border border-white/15 transition hover:-translate-y-0.5 hover:border-white/50 hover:text-white">
+            <ArrowUp className="size-4" aria-hidden="true" />
+          </a>
+        </li>
+      </ul>
+    </nav>
   </div>
+  <!-- Firma gigante recortada -->
+  <p
+    aria-hidden="true"
+    class="pointer-events-none select-none whitespace-nowrap px-5 text-center font-display text-[17vw] font-medium leading-[0.78] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.14)] lg:text-[13.5rem] translate-y-[18%]"
+  >
+    Ricardo G.
+  </p>
 </footer>

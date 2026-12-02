@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { Float, MeshDistortMaterial, Sparkles } from "@react-three/drei"
 import type { Group, Mesh } from "three"
@@ -60,13 +60,15 @@ function Shapes() {
 export default function Hero3D() {
   const mounted = useMounted()
   const [ref, inView] = useInView<HTMLDivElement>()
+  const [reduced, setReduced] = useState(false)
+  useEffect(() => setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches), [])
 
   return (
     <div ref={ref} className="pointer-events-none absolute -inset-24 sm:-inset-28" aria-hidden="true">
       {mounted && (
         <Canvas
           dpr={[1, 1.75]}
-          frameloop={inView ? "always" : "never"}
+          frameloop={reduced ? "demand" : inView ? "always" : "never"}
           camera={{ position: [0, 0, 7.6], fov: 45 }}
           eventSource={document.body}
           eventPrefix="client"

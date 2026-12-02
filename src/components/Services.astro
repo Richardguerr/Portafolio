@@ -1,64 +1,315 @@
 ---
-const SERVICES = [
-  {
-    icon: "🌐",
-    title: "Sitios y aplicaciones web",
-    description:
-      "Landing pages, catálogos, e-commerce y paneles administrativos rápidos, accesibles y listos para crecer.",
-    stack: ["React", "Next.js", "Astro", "Three.js"],
-    accent: "from-yellow-400/30",
-  },
-  {
-    icon: "⚙️",
-    title: "Backend y tiempo real",
-    description:
-      "APIs, WebSockets, workers asíncronos e integraciones de pago y firma digital con arquitecturas escalables.",
-    stack: ["FastAPI", "Node.js", "Go", "PostgreSQL"],
-    accent: "from-sky-400/30",
-  },
-  {
-    icon: "🎮",
-    title: "Desarrollo de videojuegos",
-    description:
-      "Juegos 2D/3D, experiencias educativas y prototipos jugables: mecánicas, físicas, UI y lógica de juego.",
-    stack: ["Unity", "C#", "3D", "WebGL"],
-    accent: "from-violet-500/30",
-  },
-  {
-    icon: "📡",
-    title: "IoT y microservicios",
-    description:
-      "Captura y visualización de datos de sensores en tiempo real con servicios desacoplados y contenedores.",
-    stack: ["Docker", "Microservicios", "MQTT", "Dashboards"],
-    accent: "from-emerald-400/30",
-  },
-]
+/*
+ * Bento de servicios: cada tarjeta muestra una mini-interfaz animada solo con CSS
+ * (sin JavaScript), al estilo de las tarjetas "en vivo" de los productos SaaS.
+ */
+const bars = [38, 62, 45, 80, 56, 70, 42, 88, 64, 50, 76, 58]
 ---
 
-<div class="grid gap-5 sm:grid-cols-2">
-  {
-    SERVICES.map((service, i) => (
-      <article
-        data-reveal
-        style={`--delay:${i * 100}ms`}
-        class="spotlight group overflow-hidden rounded-3xl border border-gray-200 bg-white/70 p-7 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-yellow-400/40 dark:border-white/10 dark:bg-white/[0.03]"
-      >
-        <div
-          class={`pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-gradient-to-br ${service.accent} to-transparent blur-2xl transition-transform duration-700 group-hover:scale-150`}
-        />
-        <div class="mb-5 grid size-14 place-items-center rounded-2xl border border-gray-200 bg-white text-3xl shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 dark:border-white/10 dark:bg-white/5">
-          {service.icon}
+<div class="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2">
+  <!-- 1. Web -->
+  <article data-reveal class="spotlight flex flex-col bg-black p-6 sm:p-9">
+    <div class="svc-panel" aria-hidden="true">
+      <div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
+        <span class="size-2 rounded-full bg-white/20"></span><span class="size-2 rounded-full bg-white/20"></span><span class="size-2 rounded-full bg-white/20"></span>
+        <span class="ml-3 font-mono text-[10px] text-neutral-500">tu-negocio.com</span>
+        <span class="ml-auto flex items-center gap-1.5 font-mono text-[10px] text-emerald-400"><span class="size-1.5 rounded-full bg-emerald-400 live-dot"></span>DEPLOYED</span>
+      </div>
+      <div class="grid grid-cols-[1.2fr_1fr] gap-4 p-5">
+        <div class="space-y-2.5">
+          <div class="skel h-4 w-4/5"></div>
+          <div class="skel h-4 w-3/5"></div>
+          <div class="skel mt-4 h-2 w-full opacity-60"></div>
+          <div class="skel h-2 w-11/12 opacity-60"></div>
+          <div class="skel h-2 w-2/3 opacity-60"></div>
+          <div class="mt-4 flex gap-2"><div class="h-6 w-20 rounded-full bg-white/80"></div><div class="h-6 w-16 rounded-full border border-white/20"></div></div>
         </div>
-        <h3 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">{service.title}</h3>
-        <p class="mb-5 text-gray-600 dark:text-gray-400">{service.description}</p>
-        <ul class="flex flex-wrap gap-2">
-          {service.stack.map((item) => (
-            <li class="rounded-full bg-gray-900/5 px-3 py-1 font-mono text-xs text-gray-700 dark:bg-white/5 dark:text-gray-300">
-              {item}
-            </li>
+        <div class="skel rounded-xl"></div>
+      </div>
+      <div class="cursor-dot"></div>
+    </div>
+    <p class="eyebrow mt-8">01 · Web</p>
+    <h3 class="mt-3 font-display text-2xl font-medium">Sitios y aplicaciones web</h3>
+    <p class="mt-2 leading-relaxed text-neutral-400">Landing pages, catálogos, e-commerce y paneles: rápidos, accesibles y listos para crecer.</p>
+  </article>
+
+  <!-- 2. Backend en tiempo real -->
+  <article data-reveal style="--delay:120ms" class="spotlight flex flex-col bg-black p-6 sm:p-9">
+    <div class="svc-panel" aria-hidden="true">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[10px] text-neutral-400">
+        <span class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-emerald-400 live-dot"></span>REALTIME PIPELINE · LIVE</span>
+        <span>0 errores</span>
+      </div>
+      <div class="relative px-5 py-8">
+        <div class="absolute left-10 right-10 top-1/2 h-px bg-gradient-to-r from-white/10 via-white/30 to-white/10"></div>
+        <span class="packet" style="--d:0s"></span><span class="packet" style="--d:0.7s"></span><span class="packet" style="--d:1.4s"></span><span class="packet" style="--d:2.1s"></span>
+        <div class="relative flex justify-between">
+          {["Cliente", "API", "Workers", "Postgres"].map((n, i) => (
+            <div class={`node ${i === 1 ? "node-active" : ""}`}>
+              <span class="block font-mono text-[9px] uppercase tracking-wider text-neutral-500">{["ws", "fastapi", "async", "db"][i]}</span>
+              {n}
+            </div>
           ))}
-        </ul>
-      </article>
-    ))
-  }
+        </div>
+      </div>
+      <div class="grid grid-cols-3 border-t border-white/10 font-mono text-[10px] text-neutral-500">
+        <div class="px-4 py-3">CONCURRENTES<span class="mt-1 block text-sm text-white">1k+</span></div>
+        <div class="border-x border-white/10 px-4 py-3">TX / DÍA<span class="mt-1 block text-sm text-white">10k</span></div>
+        <div class="px-4 py-3">PUJAS<span class="mt-1 block text-sm text-white">en vivo</span></div>
+      </div>
+    </div>
+    <p class="eyebrow mt-8">02 · Backend</p>
+    <h3 class="mt-3 font-display text-2xl font-medium">Backend y tiempo real</h3>
+    <p class="mt-2 leading-relaxed text-neutral-400">APIs, WebSockets, workers asíncronos e integraciones de pago y firma digital.</p>
+  </article>
+
+  <!-- 3. Videojuegos -->
+  <article data-reveal class="spotlight flex flex-col bg-black p-6 sm:p-9">
+    <div class="svc-panel" aria-hidden="true">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[10px] text-neutral-400">
+        <span>GAME LOOP · 60 FPS</span><span>SCORE <span class="score"></span></span>
+      </div>
+      <div class="game">
+        <span class="star" style="left:12%;top:18%"></span><span class="star" style="left:46%;top:30%"></span><span class="star" style="left:78%;top:14%"></span>
+        <div class="player"></div>
+        <div class="obstacle"></div>
+        <div class="coin-g"></div>
+        <div class="ground"></div>
+      </div>
+    </div>
+    <p class="eyebrow mt-8">03 · Game dev</p>
+    <h3 class="mt-3 font-display text-2xl font-medium">Desarrollo de videojuegos</h3>
+    <p class="mt-2 leading-relaxed text-neutral-400">Juegos 2D/3D, experiencias educativas y prototipos jugables con Unity, C# y WebGL.</p>
+  </article>
+
+  <!-- 4. IoT -->
+  <article data-reveal style="--delay:120ms" class="spotlight flex flex-col bg-black p-6 sm:p-9">
+    <div class="svc-panel" aria-hidden="true">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[10px] text-neutral-400">
+        <span class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-amber-300 live-dot"></span>SENSOR · TÚNEL 3</span><span>MQTT</span>
+      </div>
+      <div class="flex h-36 items-end gap-1.5 px-5 pb-4 pt-6">
+        {bars.map((h, i) => <span class="bar" style={`--h:${h}%;--d:${(i * 0.17).toFixed(2)}s`}></span>)}
+      </div>
+      <div class="grid grid-cols-3 border-t border-white/10 font-mono text-[10px] text-neutral-500">
+        <div class="px-4 py-3">CH₄<span class="mt-1 block text-sm text-white">0.4 %</span></div>
+        <div class="border-x border-white/10 px-4 py-3">TEMP<span class="mt-1 block text-sm text-white">24 °C</span></div>
+        <div class="px-4 py-3">ESTADO<span class="mt-1 block text-sm text-emerald-400">seguro</span></div>
+      </div>
+    </div>
+    <p class="eyebrow mt-8">04 · IoT</p>
+    <h3 class="mt-3 font-display text-2xl font-medium">IoT y microservicios</h3>
+    <p class="mt-2 leading-relaxed text-neutral-400">Captura y visualización de datos de sensores en tiempo real con servicios desacoplados.</p>
+  </article>
 </div>
+
+<style>
+  .svc-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
+    min-height: 15rem;
+  }
+  .live-dot {
+    animation: live 1.6s ease-in-out infinite;
+  }
+  @keyframes live {
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  /* Web: esqueletos con brillo y cursor que "hace clic" */
+  .skel {
+    border-radius: 0.4rem;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.16) 50%, rgb(255 255 255 / 0.06) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2.2s linear infinite;
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  .cursor-dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    border: 2px solid #fff;
+    animation: cursor 5s ease-in-out infinite;
+  }
+  @keyframes cursor {
+    0%,
+    100% {
+      left: 70%;
+      top: 75%;
+    }
+    40%,
+    55% {
+      left: 14%;
+      top: 76%;
+      transform: scale(1);
+    }
+    48% {
+      transform: scale(0.7);
+    }
+  }
+
+  /* Backend: paquetes que viajan entre nodos */
+  .node {
+    z-index: 1;
+    min-width: 4.6rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: #0a0a0a;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.72rem;
+    color: #e5e5e5;
+    text-align: center;
+  }
+  .node-active {
+    border-color: rgb(255 255 255 / 0.7);
+    box-shadow: 0 0 24px rgb(255 255 255 / 0.12);
+  }
+  .packet {
+    position: absolute;
+    top: 50%;
+    left: 2.5rem;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 0 10px #fff;
+    animation: packet 2.8s linear infinite;
+    animation-delay: var(--d);
+    opacity: 0;
+  }
+  @keyframes packet {
+    0% {
+      left: 2.5rem;
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    92% {
+      opacity: 1;
+    }
+    100% {
+      left: calc(100% - 2.5rem);
+      opacity: 0;
+    }
+  }
+
+  /* Videojuego: mini runner */
+  .game {
+    position: relative;
+    height: 11.5rem;
+    overflow: hidden;
+  }
+  .ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2rem;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.45) 0 10px, transparent 10px 18px);
+    animation: ground 0.6s linear infinite;
+  }
+  @keyframes ground {
+    to {
+      background-position: -18px 0;
+    }
+  }
+  .player {
+    position: absolute;
+    left: 22%;
+    bottom: 2rem;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: #fff;
+    animation: jump 2.4s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+  }
+  @keyframes jump {
+    0%,
+    55%,
+    100% {
+      transform: translateY(0) rotate(0);
+    }
+    68% {
+      transform: translateY(-58px) rotate(90deg);
+    }
+    80% {
+      transform: translateY(0) rotate(180deg);
+    }
+  }
+  .obstacle {
+    position: absolute;
+    bottom: 2rem;
+    width: 14px;
+    height: 26px;
+    border-radius: 3px 3px 0 0;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    background: rgb(255 255 255 / 0.08);
+    animation: obstacle 2.4s linear infinite;
+  }
+  @keyframes obstacle {
+    from {
+      left: 105%;
+    }
+    to {
+      left: -8%;
+    }
+  }
+  .coin-g {
+    position: absolute;
+    bottom: 6.2rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #fcd34d;
+    box-shadow: 0 0 12px #fcd34d;
+    animation: obstacle 2.4s linear infinite;
+    animation-delay: -1.2s;
+  }
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    opacity: 0.5;
+  }
+  .score::after {
+    content: "0420";
+    animation: score 2.4s steps(1) infinite;
+  }
+  @keyframes score {
+    50% {
+      content: "0430";
+    }
+  }
+
+  /* IoT: barras en vivo */
+  .bar {
+    flex: 1;
+    height: var(--h);
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(to top, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.7));
+    transform-origin: bottom;
+    animation: bar 1.8s ease-in-out infinite alternate;
+    animation-delay: var(--d);
+  }
+  @keyframes bar {
+    from {
+      transform: scaleY(0.35);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+</style>
