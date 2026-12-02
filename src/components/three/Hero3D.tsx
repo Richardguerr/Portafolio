@@ -71,6 +71,7 @@ export default function Hero3D() {
           eventSource={document.body}
           eventPrefix="client"
           gl={{ alpha: true, antialias: true }}
+          style={{ pointerEvents: "none" }}
         >
           <ambientLight intensity={0.6} />
           <directionalLight position={[3, 4, 5]} intensity={2} />

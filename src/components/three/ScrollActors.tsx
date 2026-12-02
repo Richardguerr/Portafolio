@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { Sparkles, useAnimations, useGLTF } from "@react-three/drei"
-import { Box3, MathUtils, Vector3, type AnimationAction, type Group, type Mesh, type Object3D } from "three"
+import { MathUtils, type AnimationAction, type Group, type Mesh } from "three"
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js"
 import { StudioEnvironment, useMounted } from "./shared"
 
@@ -100,18 +100,25 @@ function Mover({
   )
 }
 
-/** Escala un objeto para que mida `TARGET_PX` de alto y lo apoya en y=0. */
-function useNormalized(object: Object3D) {
+/*
+ * Medidas del modelo en su pose de reposo (unidades del glTF). Se usan valores fijos porque medir
+ * un modelo animado antes del primer render da cajas degeneradas y escalas gigantes.
+ */
+const MODEL_HEIGHTS: Record<string, { height: number; minY: number }> = {
+  "/models/Fox.glb": { height: 79, minY: -0.12 },
+  "/models/RobotExpressive.glb": { height: 4.8, minY: -0.02 },
+}
+
+/** Escala un modelo para que mida `TARGET_PX` de alto y lo centra en el hueco. */
+function useNormalized(url: string) {
   const { viewport, size, camera } = useThree()
   return useMemo(() => {
-    object.updateMatrixWorld(true)
-    const box = new Box3().setFromObject(object)
-    const dims = box.getSize(new Vector3())
+    const { height: modelHeight, minY } = MODEL_HEIGHTS[url]
     const { height } = viewport.getCurrentViewport(camera, [0, 0, 0])
-    const worldPerPx = height / size.height
-    const scale = (TARGET_PX * worldPerPx) / dims.y
-    return { scale, offsetY: -box.min.y * scale - (TARGET_PX * worldPerPx) / 2 }
-  }, [object, viewport, size, camera])
+    const worldPerPx = height / Math.max(size.height, 1)
+    const scale = (TARGET_PX * worldPerPx) / modelHeight
+    return { scale, offsetY: -minY * scale - (TARGET_PX * worldPerPx) / 2 }
+  }, [url, viewport, size, camera])
 }
 
 function AnimatedCharacter({
@@ -130,7 +137,7 @@ function AnimatedCharacter({
   const ref = useRef<Group>(null)
   const { actions } = useAnimations(animations, ref)
   const action = useRef<AnimationAction | null>(null)
-  const { scale, offsetY } = useNormalized(model)
+  const { scale, offsetY } = useNormalized(url)
 
   useEffect(() => {
     model.traverse((o) => {
@@ -333,7 +340,12 @@ export default function ScrollActors() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-30" aria-hidden="true">
-      <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 10], fov: 40 }} gl={{ alpha: true, antialias: true }}>
+      <Canvas
+        dpr={[1, 1.75]}
+        camera={{ position: [0, 0, 10], fov: 40 }}
+        gl={{ alpha: true, antialias: true }}
+        style={{ pointerEvents: "none" }}
+      >
         <ambientLight intensity={0.8} />
         <directionalLight position={[4, 6, 8]} intensity={2.2} />
         <StudioEnvironment />
