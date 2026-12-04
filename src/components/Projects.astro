@@ -10,6 +10,7 @@ import ReactIcon from "./icons/React.astro"
 import IoT from "./icons/Iot.astro"
 import Docker from "./icons/Docker.astro"
 import Microservices from "./icons/Microservices.astro"
+import Threed from "./icons/Threed.astro"
 
 const TAGS = {
   NEXT: { name: "Next.js", icon: NextJS },
@@ -21,6 +22,7 @@ const TAGS = {
   IOT: { name: "IoT", icon: IoT },
   MICROSERVICES: { name: "Microservicios", icon: Microservices },
   DOCKER: { name: "Docker", icon: Docker },
+  THREE: { name: "Three.js", icon: Threed },
 }
 
 const PROJECTS = [
@@ -32,6 +34,16 @@ const PROJECTS = [
     link: "https://eleva-hub-pearl.vercel.app/",
     image: "/projects/eleva.png",
     tags: [TAGS.REACT, TAGS.TAILWIND],
+    wide: true,
+  },
+  {
+    title: "Luma",
+    kicker: "Nuevo · Landing para estudio fotográfico",
+    description:
+      "Landing de LUMA Estudio Fotográfico (Duitama): cámara 3D interactiva que sigue el mouse y dispara el flash al tocarla, álbum de sesiones tipo libro, portafolio ligado al scroll y catálogo de marcos en madera con pedidos por WhatsApp.",
+    link: "https://luma-lilac-ten.vercel.app",
+    image: "/projects/luma.png",
+    tags: [TAGS.THREE],
     wide: true,
   },
   {
