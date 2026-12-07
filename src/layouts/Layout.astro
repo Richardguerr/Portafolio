@@ -6,6 +6,7 @@ import Header from "../components/Header.astro"
 import Footer from "../components/Footer.astro"
 import IntroLoader from "../components/IntroLoader.astro"
 import { ViewTransitions } from "astro:transitions"
+import Analytics from "@vercel/analytics/astro"
 
 interface Props {
   title: string
@@ -284,5 +285,6 @@ const { description, title, intro = false } = Astro.props
         }
       }
     </style>
+    <Analytics />
   </body>
 </html>

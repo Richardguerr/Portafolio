@@ -19,6 +19,7 @@
     "@react-three/fiber": "^9.8.2",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
+    "@vercel/analytics": "^2.0.1",
     "astro": "4.4.5",
     "astro-robots-txt": "1.0.0",
     "chess.js": "^1.4.0",
