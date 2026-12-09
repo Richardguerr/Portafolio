@@ -1,5 +1,5 @@
 ---
-import { ChevronsRight, Menu } from "lucide-react"
+import { ChevronsRight } from "lucide-react"
 
 const navItems = [
   { title: "Experiencia", label: "experiencia", url: "/#experiencia" },
@@ -44,25 +44,52 @@ const navItems = [
       </a>
 
       <!-- Menú móvil -->
-      <details class="relative lg:hidden">
+      <details class="mobile-menu lg:hidden">
         <summary
-          class="grid size-10 list-none place-items-center rounded-full border border-white/10 text-neutral-300 [&::-webkit-details-marker]:hidden"
+          class="burger grid size-10 cursor-pointer list-none place-items-center rounded-full border border-white/10 text-neutral-300 transition-colors hover:border-white/25 hover:text-white [&::-webkit-details-marker]:hidden"
           aria-label="Abrir menú"
         >
-          <Menu className="size-5" aria-hidden="true" />
+          <span class="relative block h-3 w-[18px]" aria-hidden="true">
+            <span class="burger-line absolute left-0 top-0 h-px w-full bg-current"></span>
+            <span class="burger-line absolute left-0 top-1/2 h-px w-full bg-current"></span>
+            <span class="burger-line absolute bottom-0 left-0 h-px w-full bg-current"></span>
+          </span>
         </summary>
+
+        <div class="mobile-backdrop fixed inset-x-0 top-16 h-[100dvh] bg-black/60 backdrop-blur-sm" aria-hidden="true"></div>
+
         <nav
           aria-label="Menú móvil"
-          class="absolute right-0 top-12 w-52 rounded-2xl border border-white/10 bg-neutral-950/95 p-2 shadow-2xl backdrop-blur-xl"
+          class="mobile-panel fixed inset-x-3 top-[4.5rem] max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-neutral-950/95 p-2 shadow-2xl shadow-black/60 backdrop-blur-xl"
         >
-          {
-            navItems.map((link) => (
-              <a href={link.url} class="mobile-link block rounded-xl px-3 py-2.5 text-sm text-neutral-300 hover:bg-white/5 hover:text-white">
-                {link.title}
-              </a>
-            ))
-          }
-          <a href="/#sobre-mi" class="mobile-link block rounded-xl px-3 py-2.5 text-sm text-neutral-300 hover:bg-white/5 hover:text-white">Sobre mí</a>
+          <p class="px-4 pb-2 pt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-500">Navegación</p>
+          <ul>
+            {
+              [...navItems, { title: "Sobre mí", label: "sobre-mi", url: "/#sobre-mi" }].map((link, i) => (
+                <li class="mobile-item" style={`--i:${i}`}>
+                  <a
+                    href={link.url}
+                    data-section={link.label}
+                    class="mobile-link group flex min-h-12 items-center gap-4 rounded-2xl px-4 py-3 text-neutral-300 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    <span class="w-5 font-mono text-[11px] text-neutral-600 transition-colors group-hover:text-neutral-400">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span class="flex-1 font-display text-lg font-medium tracking-tight">{link.title}</span>
+                    <span class="mobile-arrow text-neutral-600 transition-all group-hover:translate-x-0.5 group-hover:text-white" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a
+            href="/#contacto"
+            class="mobile-link mobile-item mt-2 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3.5 text-xs font-medium uppercase tracking-wider text-black transition hover:bg-neutral-200"
+            style="--i:8"
+          >
+            Hablemos
+            <ChevronsRight className="size-3.5" aria-hidden="true" />
+          </a>
         </nav>
       </details>
     </div>
@@ -75,9 +102,22 @@ const navItems = [
     const navLinks = document.querySelectorAll<HTMLAnchorElement>("#site-header a.nav-link")
     const menu = document.querySelector<HTMLDetailsElement>("#site-header details")
 
+    const mobileLinks = document.querySelectorAll<HTMLAnchorElement>("#site-header .mobile-link[data-section]")
+    const summary = menu?.querySelector("summary")
+
     document.querySelectorAll(".mobile-link").forEach((a) => a.addEventListener("click", () => menu?.removeAttribute("open")))
+    menu?.querySelector(".mobile-backdrop")?.addEventListener("click", () => menu.removeAttribute("open"))
     document.addEventListener("click", (e) => {
       if (menu && !menu.contains(e.target as Node)) menu.removeAttribute("open")
+    })
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu?.open) {
+        menu.removeAttribute("open")
+        summary?.focus()
+      }
+    })
+    menu?.addEventListener("toggle", () => {
+      summary?.setAttribute("aria-label", menu.open ? "Cerrar menú" : "Abrir menú")
     })
 
     const observer = new IntersectionObserver(
@@ -85,6 +125,7 @@ const navItems = [
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return
           navLinks.forEach((item) => item.classList.toggle("active", item.getAttribute("aria-label") === entry.target.id))
+          mobileLinks.forEach((item) => item.classList.toggle("active", item.dataset.section === entry.target.id))
         })
       },
       { rootMargin: "-45% 0px -50% 0px" },
@@ -97,5 +138,72 @@ const navItems = [
   #site-header .nav-link.active:not(.pill-outline) {
     color: #fff;
     background: rgb(255 255 255 / 0.06);
+  }
+
+  /* ---- Menú móvil ---- */
+  #site-header .burger-line {
+    transition:
+      transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.2s ease,
+      top 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  #site-header .mobile-menu[open] .burger {
+    border-color: rgb(255 255 255 / 0.3);
+    color: #fff;
+  }
+  #site-header .mobile-menu[open] .burger-line:nth-child(1) {
+    top: 50%;
+    transform: rotate(45deg);
+  }
+  #site-header .mobile-menu[open] .burger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  #site-header .mobile-menu[open] .burger-line:nth-child(3) {
+    bottom: auto;
+    top: 50%;
+    transform: rotate(-45deg);
+  }
+  #site-header .mobile-menu[open] .mobile-backdrop {
+    animation: menu-fade 0.3s ease both;
+  }
+  #site-header .mobile-menu[open] .mobile-panel {
+    transform-origin: top right;
+    animation: menu-panel 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  #site-header .mobile-menu[open] .mobile-item {
+    animation: menu-item 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(60ms + var(--i) * 35ms);
+  }
+  #site-header .mobile-link.active {
+    color: #fff;
+    background: rgb(255 255 255 / 0.06);
+  }
+  #site-header .mobile-link.active .mobile-arrow {
+    color: #fff;
+  }
+  @keyframes menu-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes menu-panel {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+    }
+  }
+  @keyframes menu-item {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #site-header .mobile-menu[open] .mobile-panel,
+    #site-header .mobile-menu[open] .mobile-item,
+    #site-header .mobile-menu[open] .mobile-backdrop {
+      animation: none;
+    }
   }
 </style>
