@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portafolio",
+  "compatibility_date": "2026-12-16",
+  // Sitio 100% estático: Wrangler solo sube ./dist, sin Worker ni adaptador de Astro
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
