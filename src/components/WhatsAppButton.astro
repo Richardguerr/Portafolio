@@ -1,0 +1,31 @@
+---
+import WhatsAppIcon from "./icons/WhatsApp.astro"
+
+const PHONE = "573013319241"
+const MESSAGE = "Hola Ricardo, vi tu portafolio y me gustaría hablar sobre un proyecto."
+const href = `https://wa.me/${PHONE}?text=${encodeURIComponent(MESSAGE)}`
+---
+
+<!-- Botón flotante: círculo que se expande en píldora al pasar el cursor o enfocarlo.
+     El contenedor lleva el "fixed" porque .pill-outline define position: relative -->
+<div class="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 md:right-8">
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escríbeme por WhatsApp (se abre en una pestaña nueva)"
+    class="pill-outline group flex h-14 items-center text-white shadow-2xl shadow-black/60"
+  >
+    <span
+      class="grid grid-cols-[0fr] transition-[grid-template-columns] duration-500 ease-out group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr]"
+    >
+      <span class="overflow-hidden whitespace-nowrap text-xs font-medium uppercase tracking-wider">
+        <span class="block pl-6 pr-1">Escríbeme</span>
+      </span>
+    </span>
+    <span class="relative grid size-[54px] shrink-0 place-items-center">
+      <WhatsAppIcon class="size-6" aria-hidden="true" />
+      <span class="absolute right-0.5 top-0.5 size-2.5 rounded-full border-2 border-black bg-emerald-400" aria-hidden="true"></span>
+    </span>
+  </a>
+</div>
